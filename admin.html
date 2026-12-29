@@ -81,6 +81,10 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 .qbox{background:var(--soft);border-radius:16px;padding:15px;margin-top:12px}.qbox .ans{background:var(--card);border-radius:12px;padding:10px 14px;margin-top:9px}
 @media(max-width:820px){.heroin{grid-template-columns:1fr;padding:42px 0}.dash{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto}.side button{white-space:nowrap;width:auto}.panel{padding:22px}.nav{margin:0}}
 .btn-logout{background:rgba(192,57,43,.22)!important;color:#ff8a7a!important;border:1.5px solid #e74c3c!important}.btn-logout:hover{background:#c0392b!important;color:#fff!important}.side button.btn-logout{color:#ff8a7a!important;border:1.5px solid #e74c3c;background:rgba(192,57,43,.18)!important}.side button.btn-logout:hover{background:#c0392b!important;color:#fff!important}
+.logout-modal{position:fixed;inset:0;background:rgba(4,25,32,.78);z-index:200;display:none;align-items:center;justify-content:center;padding:18px}
+.logout-modal.on{display:flex}.logout-box{background:var(--card);border-radius:22px;width:min(420px,100%);padding:28px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.logout-box .ic{font-size:2.6rem}.logout-box h2{margin:10px 0 6px;font-size:1.35rem}.logout-box p{color:var(--muted);margin:0 0 20px}
+.logout-actions{display:flex;gap:12px}.logout-actions .btn{flex:1}.btn-confirm-logout{background:#c0392b!important;color:#fff!important;border:1.5px solid #c0392b!important;font-weight:900}
 </style><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
 <header class="top"><div class="wrap topin">
 <a class="logo" href="#" onclick="go('admin');return false"><span class="mark">ع</span><span>لوحة تحكم <b>محمد فتحي</b></span></a>
@@ -109,6 +113,7 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 <div id="adminBox"></div></div></div></main>
 
 <div class="modal" id="modal"><div class="mbox"><button class="x" onclick="closeModal()">✕</button><div id="modalBox"></div></div></div>
+<div class="logout-modal" id="logoutModal" role="alertdialog" aria-modal="true" aria-labelledby="logoutTitle"><div class="logout-box"><div class="ic">🚪</div><h2 id="logoutTitle">تسجيل الخروج</h2><p>هل أنت متأكد من تسجيل الخروج من المنصة؟</p><div class="logout-actions"><button class="btn btn-confirm-logout" id="confirmLogoutBtn" onclick="confirmLogout()">تأكيد الخروج</button><button class="btn btn-light" onclick="cancelLogout()">إلغاء</button></div></div></div>
 <div class="toast" id="toast"></div>
 <footer>منصة الأستاذ <b style="color:var(--gold2)">محمد فتحي</b> — اللغة العربية الفصحى • مدرسة الخبيري<br>بالتوفيق والنجاح لجميع طلابنا 🌟</footer>
 <script>
@@ -146,7 +151,9 @@ $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 let adminSec='stats',editLessonId=null,coverData='',attachData='',attachName='',videoFile=null;
 const ADMIN_SECTIONS=[['stats','📊 الإحصائيات'],['requests','🧾 طلبات الدفع'],['students','🎓 الطلاب'],['lessons','🎬 الفيديوهات والدروس'],['playlists','📚 قوائم التشغيل'],['questions','💬 أسئلة الطلاب'],['quizzes','📝 الاختبارات'],['homework','📚 واجبات الطلاب'],['reports','📈 تقارير نقاط الضعف'],['settings','⚙️ الإعدادات']];
 function doAdminLogin(e){e.preventDefault();if($('aUser').value.trim()===settings().adminUser&&$('aPass').value===settings().adminPass){save('adminSession',{logged:true,at:Date.now()});save('admin',true);go('admin')}else $('eAdmin').textContent='بيانات دخول الإدارة غير صحيحة';return false}
-function adminLogout(){localStorage.removeItem(P+'admin');localStorage.removeItem(P+'adminSession');go('adminLogin')}
+function adminLogout(){$('logoutModal').classList.add('on')}
+function cancelLogout(){$('logoutModal').classList.remove('on')}
+function confirmLogout(){$('logoutModal').classList.remove('on');localStorage.removeItem(P+'admin');localStorage.removeItem(P+'adminSession');go('adminLogin')}
 const adminLogged=()=>{const a=load('adminSession',null);return !!((a&&a.logged)||load('admin',false))}
 function statusBadge(u){if(u.status==='approved')return isActive(u)?'<span class="badge b-ok">مشترك</span>':'<span class="badge b-no">منتهي الاشتراك</span>';return {pending:'<span class="badge b-pend">في انتظار التأكيد</span>',rejected:'<span class="badge b-no">مرفوض</span>',deactivated:'<span class="badge b-off">موقوف</span>',none:'<span class="badge b-off">لم يشترك</span>'}[u.status]||u.status}
 function renderAdmin(){if(!adminLogged())return go('adminLogin');
