@@ -120,17 +120,67 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 #guardOverlay p{color:#cfe6e3;line-height:1.9;margin:0}
 .lesson,.vid,#lessonQBox,.qbox,.cov{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #view-platform input,#view-platform textarea,#view-platform select,.modal input,.modal textarea,.modal select{-webkit-user-select:text;user-select:text}
+
+/* Mobile compact (<=640px): desktop unchanged */
+@media(max-width:640px){
+ body{font-size:15px;padding-bottom:env(safe-area-inset-bottom)}
+ .wrap{width:calc(100% - 20px)}
+ .topin{flex-wrap:nowrap;gap:8px;padding:7px 0;min-height:52px}
+ .logo{gap:7px;font-size:.95rem;white-space:nowrap;min-width:0}
+ .mark{width:34px;height:34px;border-radius:10px;font-size:1.25rem;flex:0 0 auto}
+ .nav{margin-inline-start:auto;flex-wrap:nowrap;gap:5px}
+ .nav .btn,.nav .starbadge{padding:6px 9px;font-size:.8rem;white-space:nowrap}
+ .hide-m{display:none!important}
+ #navGuest,#navUser{display:flex;gap:5px;align-items:center}
+ .heroin{padding:28px 0 34px;gap:20px}
+ h1{font-size:1.85rem;margin:10px 0 6px}
+ .hero p{font-size:.98rem;line-height:1.75}
+ .hero-card{padding:18px;border-radius:20px}.hero-card .price{font-size:2rem}.hero-card ul{line-height:1.9}
+ .teacher-photo,.teacher-init{width:84px;height:84px;font-size:2.4rem}
+ section{padding:32px 0}.sec-head{margin-bottom:18px}.sec-head h2{font-size:1.45rem}
+ .grid,.steps{gap:12px}.card{padding:16px;border-radius:18px}.feat .ic{font-size:1.6rem}.feat p{line-height:1.65}
+ .btn{padding:9px 15px;font-size:.92rem}.btn-sm{padding:6px 11px;font-size:.82rem}
+ .panel{margin:18px auto;padding:18px;border-radius:20px}.panel h2{font-size:1.35rem}
+ label{margin:12px 0 5px}.inp{padding:11px 13px;border-radius:12px}
+ .paybox{padding:14px}.payrow{padding:11px 12px}.payrow .num{font-size:1.15rem}
+ #platformBox{padding:14px 0 44px!important}
+ #view-platform h1{font-size:1.35rem!important;line-height:1.4}
+ #view-platform h2{font-size:1.2rem}
+ #view-platform .sub{font-size:.88rem;line-height:1.65;margin-bottom:10px}
+ .platnav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;margin:12px -10px;padding:7px 10px;top:52px;border-radius:0;border-inline:0}
+ .platnav::-webkit-scrollbar{display:none}
+ .platnav button{flex:0 0 auto;min-width:0;padding:7px 13px;border-radius:999px;font-size:.85rem;white-space:nowrap}
+ .motivate{padding:16px;border-radius:18px;margin:12px 0}
+ .motivate h2{font-size:1.08rem!important}.motivate p{font-size:.92rem;line-height:1.7!important}
+ .stats{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+ .stat{padding:13px;border-radius:16px;font-size:.88rem}.stat b{font-size:1.35rem}
+ .ann{padding:12px 14px;margin:12px 0;border-radius:14px;font-size:.92rem}
+ .lessons{grid-template-columns:1fr;gap:13px}
+ .lesson{border-radius:18px}.lesson .cov{height:112px}.lesson .cov .play{font-size:2rem}
+ .lesson .bd{padding:13px;gap:6px}.lesson h3{font-size:1.02rem}.lesson p{font-size:.9rem;line-height:1.6}
+ .lesson .btn{padding:9px 14px}.fav{width:36px;height:36px;border-radius:11px}
+ .badge{padding:2px 9px;font-size:.76rem}.bar{height:9px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:12px -10px;padding:2px 10px}
+ .chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;padding:7px 14px;font-size:.86rem;white-space:nowrap}
+ .empty{padding:28px 16px}.empty .ic{font-size:2.2rem}
+ .modal{padding:8px}.mbox{padding:16px;border-radius:18px}.mbox .x{width:36px;height:36px}
+ .optbtn{padding:11px 13px;margin:7px 0}
+ .toast{bottom:14px;padding:10px 16px;font-size:.9rem}
+ footer{padding:20px 12px;font-size:.9rem;line-height:1.8}
+ th,td{padding:8px 7px;font-size:.88rem}
+ .cert{padding:24px 16px}.cert h2{font-size:1.8rem}
+}
 @media print{body>*{display:none!important}.modal{display:block!important;position:static;background:#fff;padding:0}.mbox{box-shadow:none;width:100%}.mbox .x,.no-print{display:none!important}}
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
 <header class="top"><div class="wrap topin">
 <a class="logo" href="#" onclick="go('home');return false"><span class="mark" id="brandMark">ع</span><span id="brandName">منصة <b>محمد فتحي</b></span></a>
 <nav class="nav">
-<button class="btn btn-ghost btn-sm" id="installBtn" onclick="installApp()">📱 تثبيت المنصة</button><button class="btn btn-ghost btn-sm" onclick="toggleDark()" title="الوضع الليلي">🌙</button>
+<button class="btn btn-ghost btn-sm" id="installBtn" onclick="installApp()">📱<span class="hide-m"> تثبيت المنصة</span></button><button class="btn btn-ghost btn-sm" onclick="toggleDark()" title="الوضع الليلي">🌙</button>
 <span id="navGuest"><button class="btn btn-ghost btn-sm" onclick="go('auth','login')">تسجيل الدخول</button>
 <button class="btn btn-gold btn-sm" onclick="go('auth','register')">اشترك الآن</button></span>
-<span id="navUser" style="display:none"><span class="starbadge" id="navStars" title="نجومك">⭐ 0</span> <button class="btn btn-gold btn-sm" onclick="enterFlow()">منصتي</button>
-<button class="btn btn-ghost btn-sm" onclick="logout()">تسجيل الخروج</button></span>
+<span id="navUser" style="display:none"><span class="starbadge" id="navStars" title="نجومك">⭐ 0</span> <button class="btn btn-gold btn-sm hide-m" onclick="enterFlow()">منصتي</button>
+<button class="btn btn-ghost btn-sm" onclick="logout()" title="تسجيل الخروج">🚪<span class="hide-m"> تسجيل الخروج</span></button></span>
 </nav></div></header>
 
 <main id="view-home" class="view on">
