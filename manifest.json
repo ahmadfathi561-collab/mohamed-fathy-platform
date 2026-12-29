@@ -1,0 +1,13 @@
+{
+  "name": "منصة الأستاذ محمد فتحي",
+  "short_name": "منصة محمد فتحي",
+  "description": "منصة اللغة العربية الفصحى — مدرسة الخبيري",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#082f3a",
+  "theme_color": "#082f3a",
+  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+}
