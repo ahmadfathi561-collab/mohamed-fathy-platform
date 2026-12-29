@@ -269,6 +269,7 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 <div class="modal" id="modal"><div class="mbox"><button class="x" onclick="closeModal()">✕</button><div id="modalBox"></div></div></div>
 <div id="guardOverlay" role="alert" aria-live="polite"><div class="guard-in"><div class="guard-ic">🔒</div><h2>حماية المحتوى</h2><p>تم إيقاف العرض مؤقتًا لحماية محتوى المنصة.<br>اضغط في أي مكان للعودة إلى الدرس.</p></div></div>
 <div class="logout-modal" id="logoutModal" role="alertdialog" aria-modal="true" aria-labelledby="logoutTitle"><div class="logout-box"><div class="ic">🚪</div><h2 id="logoutTitle">تسجيل الخروج</h2><p>هل أنت متأكد من تسجيل الخروج من المنصة؟</p><div class="logout-actions"><button class="btn btn-confirm-logout" id="confirmLogoutBtn" onclick="confirmLogout()">تأكيد الخروج</button><button class="btn btn-light" onclick="cancelLogout()">إلغاء</button></div></div></div>
+<div class="logout-modal" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="logout-box"><div class="ic" id="confirmIcon">⚠️</div><h2 id="confirmTitle">تأكيد الإجراء</h2><p id="confirmMsg"></p><div class="logout-actions"><button class="btn btn-teal" id="confirmOkBtn" onclick="confirmActionOk()">تأكيد</button><button class="btn btn-light" onclick="cancelConfirmAction()">إلغاء</button></div></div></div>
 <div class="toast" id="toast"></div>
 <footer>منصة الأستاذ <b style="color:var(--gold2)">محمد فتحي</b> — اللغة العربية الفصحى • مدرسة الخبيري<br>بالتوفيق والنجاح لجميع طلابنا 🌟</footer>
 <script>
@@ -335,6 +336,13 @@ function doLogin(e){e.preventDefault();const phone=$('lPhone').value.trim(),pass
  save('session',u.id);toast('أهلًا بعودتك يا '+u.name.split(' ')[0]+' 👋');enterFlow();return false}
 function logout(){$('logoutModal').classList.add('on')}
 function cancelLogout(){$('logoutModal').classList.remove('on')}
+
+/* Generic in-platform confirmation (no browser dialogs) */
+let confirmCb=null;
+function confirmAction(title,message,confirmLabel,danger,callback){$('confirmTitle').textContent=title;$('confirmMsg').textContent=message;$('confirmIcon').textContent=danger?'🗑️':'⚠️';const ok=$('confirmOkBtn');ok.textContent=confirmLabel||'تأكيد';ok.className='btn '+(danger?'btn-confirm-logout':'btn-teal');confirmCb=callback;$('confirmModal').classList.add('on');setTimeout(()=>ok.focus(),50)}
+function cancelConfirmAction(){$('confirmModal').classList.remove('on');confirmCb=null}
+function confirmActionOk(){const cb=confirmCb;cancelConfirmAction();if(cb)cb()}
+$('confirmModal').addEventListener('click',e=>{if(e.target.id==='confirmModal')cancelConfirmAction()});
 function confirmLogout(){$('logoutModal').classList.remove('on');stopPlayer();localStorage.removeItem(P+'session');go('home')}
 function isActive(u){return u&&u.status==='approved'&&u.expiry&&u.expiry>Date.now()}
 function enterFlow(){const u=me();if(!u)return go('auth','login');
@@ -351,9 +359,10 @@ function readImage(file,maxKB,cb){if(!file)return;if(file.size>maxKB*1024){toast
 function onShot(inp){readImage(inp.files[0],2500,d=>{shotData=d;const i=$('shotPrev');i.src=d;i.style.display='block';$('eShot').textContent=''})}
 function submitPay(){const u=me();if(!u)return go('auth','register');
  if(!shotData){$('eShot').textContent='ارفع صورة التحويل أولًا حتى نتمكن من تأكيد الدفع';return}
+ confirmAction('إرسال طلب الدفع','هل أنت متأكد من إرسال طلب دفع اشتراك بقيمة '+settings().price+' جنيه؟ تأكد أن صورة التحويل واضحة وصحيحة.','تأكيد الإرسال ✓',false,()=>{
  const rs=requests();rs.push({id:uid(),userId:u.id,amount:settings().price,method:$('payMethod').value,screenshot:shotData,status:'pending',date:Date.now()});save('requests',rs);
  const us=users();const x=us.find(y=>y.id===u.id);x.status='pending';save('users',us);
- shotData='';toast('تم إرسال طلب الدفع ✅');go('waiting')}
+ shotData='';toast('تم إرسال طلب الدفع ✅');go('waiting')})}
 function renderWaiting(){const u=me();if(!u)return;
  $('waitInfo').innerHTML='<b>'+esc(u.name)+'</b> • '+esc(u.grade)+'<br>رقم هاتف الأب: <span dir="ltr">'+esc(u.phone)+'</span>'}
 function checkStatus(){const u=me();if(!u)return;
@@ -449,10 +458,22 @@ function renderPlatform(){const u=me();if(!u)return go('auth','login');if(!isAct
  else if(platSection==='account'){
   body='<h2>👤 حسابي</h2><div class="card mt"><h3>'+esc(u.name)+' <span class="starbadge">⭐ '+(u.stars||0)+'</span></h3>'+
   '<p>الصف: <b>'+esc(u.grade)+'</b><br>رقم هاتف الأب: <b dir="ltr">'+esc(u.phone)+'</b><br>انتهاء الاشتراك: <b>'+new Date(u.expiry).toLocaleDateString('ar-EG')+'</b><br>دروس مكتملة: <b>'+done+' / '+total+'</b></p>'+
-  '<p class="small">📱 الحساب مرتبط بجهاز واحد لحماية اشتراكك. لتغيير الجهاز تواصل مع الإدارة.</p><button class="btn btn-logout" onclick="logout()" title="تسجيل الخروج">🚪 تسجيل الخروج</button></div>';
+  '<p class="small">📱 الحساب مرتبط بجهاز واحد لحماية اشتراكك. لتغيير الجهاز تواصل مع الإدارة.</p>'+
+  '<h3 class="mt">🔐 تغيير كلمة المرور</h3><label>كلمة المرور الحالية</label><input class="inp" id="cpOld" type="password" dir="ltr" style="text-align:left"><label>كلمة المرور الجديدة</label><input class="inp" id="cpNew" type="password" dir="ltr" style="text-align:left"><label>تأكيد كلمة المرور الجديدة</label><input class="inp" id="cpNew2" type="password" dir="ltr" style="text-align:left"><button class="btn btn-teal mt" onclick="changeStudentPassword()">تغيير كلمة المرور</button><br>'+
+  '<button class="btn btn-logout mt" onclick="logout()" title="تسجيل الخروج">🚪 تسجيل الخروج</button></div>';
  }
  $('platformBox').innerHTML=head+body;
 }
+async function changeStudentPassword(){const u=me();if(!u)return;const oldP=$('cpOld').value,newP=$('cpNew').value,newP2=$('cpNew2').value;
+ if(!strongPass(newP))return toast('كلمة المرور الجديدة يجب أن تحتوي على حرف كبير وصغير ورقم ورمز، و8 أحرف على الأقل');
+ if(newP!==newP2)return toast('كلمتا المرور الجديدتان غير متطابقتين');
+ if(!sb)return toast('تعذر الاتصال بقاعدة البيانات، تحقق من الإنترنت وحاول مرة أخرى');
+ try{const {data,error}=await sb.from('students').select('password_hash').eq('id',u.id).single();if(error)throw error;
+  if(data.password_hash!==await sha256(oldP))return toast('كلمة المرور الحالية غير صحيحة');
+  confirmAction('تغيير كلمة المرور','هل أنت متأكد من تغيير كلمة مرور حسابك؟ ستستخدم الجديدة عند تسجيل الدخول القادم.','تأكيد التغيير ✓',true,async()=>{
+   try{const up=await sb.from('students').update({password_hash:await sha256(newP)}).eq('id',u.id);if(up.error)throw up.error;
+    toast('تم تغيير كلمة المرور بنجاح ✅');renderPlatform()}catch(err){sbFail(err)}});
+ }catch(err){sbFail(err)}}
 function updateMe(fn){const us=users();const u=us.find(x=>x.id===load('session',null));if(u){fn(u);save('users',us)}return u}
 function toggleFav(id){updateMe(u=>{u.favs=u.favs||[];u.favs=u.favs.includes(id)?u.favs.filter(x=>x!==id):[...u.favs,id]});renderPlatform()}
 /* ---- Sequential player ---- */
@@ -558,22 +579,22 @@ function manualComplete(id){const l=lessons().find(x=>x.id===id);
  updateMe(u=>{u.progress=u.progress||{};u.progress[id]=Object.assign(progOf(u,id),{max:1,dur:1,pct:100,completed:true});
   u.watched=u.watched||[];if(!u.watched.includes(id))u.watched.push(id)});
  paintProgress(1,1);onVideoComplete(l)}
-function askQ(id){const t=$('qText').value.trim();if(!t)return toast('اكتب سؤالك أولًا');const u=me();
+function askQ(id){const t=$('qText').value.trim();if(!t)return toast('اكتب سؤالك أولًا');confirmAction('إرسال السؤال','هل أنت متأكد من إرسال سؤالك إلى الأستاذ؟','تأكيد الإرسال ✓',false,()=>{const u=me();
  const qs=load('questions',[]);qs.push({id:uid(),lessonId:id,userId:u.id,studentName:u.name,text:t,reply:'',date:Date.now()});save('questions',qs);
- toast('تم إرسال سؤالك إلى الأستاذ ✅');watch(id)}
+ toast('تم إرسال سؤالك إلى الأستاذ ✅');watch(id)})}
 function takeQuiz(plId){const qs=load('quizzes',[]).filter(q=>q.playlistId===plId);const pl=playlists().find(p=>p.id===plId);
  $('modalBox').innerHTML='<h2 style="margin:0 40px 6px 0">📝 اختبار '+esc(pl?pl.name:'')+' <span class="starbadge">⭐ '+(me().stars||0)+'</span></h2><p class="sub">اختر الإجابة الصحيحة لكل سؤال، وكل إجابة صحيحة بنجمة ⭐</p>'+
  qs.map((q,i)=>'<div class="qbox"><b>'+(i+1)+'. '+esc(q.q)+'</b>'+q.options.map((o,j)=>'<label style="font-weight:700;margin:9px 0"><input type="radio" name="qz'+i+'" value="'+j+'"> '+esc(o)+'</label>').join('')+'</div>').join('')+
  '<button class="btn btn-gold mt" onclick="submitQuiz(\''+plId+'\')">إنهاء الاختبار وعرض النتيجة</button><div id="quizRes" class="mt"></div>';
  $('modal').classList.add('on')}
-function submitQuiz(plId){const qs=load('quizzes',[]).filter(q=>q.playlistId===plId);let correct=0,gained=0;
+function submitQuiz(plId){const qs0=load('quizzes',[]).filter(q=>q.playlistId===plId);const unanswered=qs0.filter((q,i)=>!document.querySelector('input[name=qz'+i+']:checked')).length;confirmAction('إنهاء الاختبار','هل أنت متأكد من إنهاء الاختبار وعرض النتيجة؟'+(unanswered?' يوجد '+unanswered+' سؤال بدون إجابة.':''),'تأكيد الإنهاء ✓',false,()=>{const qs=qs0;let correct=0,gained=0;
  qs.forEach((q,i)=>{const sel=document.querySelector('input[name=qz'+i+']:checked');
   recordAttempt('quiz:'+q.id,q.q,!!sel&&+sel.value===q.correct,'');if(sel&&+sel.value===q.correct){correct++;if(awardStar('quiz:'+q.id))gained++}});
  const pct=qs.length?Math.round(correct/qs.length*100):0;
  updateMe(u=>{u.quizScores=u.quizScores||{};u.quizScores[plId]=pct});
  const msg=correct?celebrate():'💪 راجع الدروس وحاول مرة أخرى يا بطل';
  $('quizRes').innerHTML='<div class="ann">'+msg+'<br>نتيجتك: '+correct+' من '+qs.length+' ('+pct+'%)'+(gained?'<br>⭐ +'+gained+' نجمة! مجموع نجومك: '+(me().stars||0):'')+'</div>';
- navState()}
+ navState()})}
 function closeModal(){stopPlayer();$('modal').classList.remove('on');$('modalBox').innerHTML='';if($('view-platform').classList.contains('on'))renderPlatform()}
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 
@@ -630,9 +651,10 @@ function homeworkHTML(l,u){if(!l.homework)return'';
  :'<p class="small">أكمل مشاهدة الدرس أولًا لتتمكن من تسليم الواجب.</p>')+'</div>'}
 function submitHomework(lessonId){const inp=$('hwFile');const f=inp&&inp.files[0];if(!f)return toast('اختر ملف إجابة الواجب أولًا');
  if(f.size>3500*1024)return toast('حجم الملف كبير، اختر ملفًا أصغر من 3.5 ميجا');
+ confirmAction('تسليم الواجب','هل أنت متأكد من تسليم ملف «'+f.name+'» كإجابة للواجب؟','تأكيد التسليم ✓',false,()=>{
  const r=new FileReader();r.onload=()=>{const hw=homeworkList();hw.push({id:uid(),userId:me().id,studentName:me().name,lessonId,file:r.result,name:f.name,type:f.type,date:Date.now(),status:'pending',score:'',comment:'',starAwarded:false});
   try{save('homework',hw)}catch(e){return toast('مساحة التخزين ممتلئة، قلّل حجم الملف')}
-  toast('تم تسليم الواجب بنجاح 📚');watch(lessonId)};r.readAsDataURL(f)}
+  toast('تم تسليم الواجب بنجاح 📚');watch(lessonId)};r.readAsDataURL(f)})}
 function homeworkSection(u,ls){const items=ls.filter(l=>l.homework);const subs=homeworkList().filter(h=>h.userId===u.id);
  return '<h2>📚 واجباتي</h2><p class="small">سلّم واجب كل درس بعد مشاهدته، وستصلك الدرجة وتعليق الأستاذ هنا، ونجمة ⭐ عند التصحيح.</p>'+
  (items.length?items.map(l=>{const sub=subs.filter(h=>h.lessonId===l.id).slice(-1)[0];
@@ -888,13 +910,14 @@ async function submitPay(){const u=me();if(!u)return go('auth','register');
  const inp=document.querySelector('#view-subscribe input[type=file]');const file=inp&&inp.files&&inp.files[0];
  if(!file&&!shotData){$('eShot').textContent='ارفع صورة التحويل أولًا حتى نتمكن من تأكيد الدفع';return}
  if(!sb)return toast('تعذر الاتصال بقاعدة البيانات، تحقق من الإنترنت وحاول مرة أخرى');
+ confirmAction('إرسال طلب الدفع','هل أنت متأكد من إرسال طلب دفع اشتراك بقيمة '+settings().price+' جنيه؟ تأكد أن صورة التحويل واضحة وصحيحة.','تأكيد الإرسال ✓',false,async()=>{
  try{toast('جاري إرسال طلب الدفع...');
   const url=file?await uploadFile(file,'payments'):await uploadDataUrl(shotData,'payments');
   const ins=await sb.from('payment_requests').insert({student_id:u.id,amount:settings().price,method:$('payMethod').value,screenshot_url:url,status:'pending'});
   if(ins.error)throw ins.error;
   const up=await sb.from('students').update({status:'pending_approval'}).eq('id',u.id);if(up.error)throw up.error;
   shotData='';await sbFetchAll();toast('تم إرسال طلب الدفع ✅');go('waiting');
- }catch(err){sbFail(err)}}
+ }catch(err){sbFail(err)}})}
 async function checkStatus(){const u=me();if(!u||!sb)return;
  try{const {data,error}=await sb.from('students').select('*').eq('id',u.id).single();if(error)throw error;
   const fresh=mapStudent(data,u.progress);const i=DB.users.findIndex(x=>x.id===u.id);if(i>=0)DB.users[i]=Object.assign({},u,fresh,{progress:u.progress,favs:u.favs,answeredKeys:u.answeredKeys});
