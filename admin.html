@@ -96,7 +96,7 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 <main id="view-adminLogin" class="view"><div class="wrap"><div class="panel">
 <h2>دخول الإدارة 🔐</h2><p class="sub">خاص بالأستاذ محمد فتحي لإدارة الطلاب وطلبات الدفع والدروس.</p>
 <form onsubmit="return doAdminLogin(event)">
-<label>اسم المستخدم</label><input class="inp" id="aUser" value="admin">
+<label>اسم المستخدم</label><input class="inp" id="aUser" value="" placeholder="Username" autocomplete="username" dir="ltr" style="text-align:left">
 <label>كلمة المرور</label><div class="pass"><input class="inp" id="aPass" type="password" dir="ltr" style="text-align:left" placeholder="Password"><button type="button" class="eye" onclick="eye('aPass',this)">👁️</button></div>
 <div class="err" id="eAdmin"></div>
 <button class="btn btn-teal mt" style="width:100%">دخول لوحة التحكم</button></form>
@@ -120,7 +120,8 @@ const save=(k,v)=>{if(DB&&k in DB){DB[k]=v;if(DB_KEYS.includes(k))queueSync(k);e
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,7));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function seed(){} seed();
-const settings=()=>Object.assign({price:200,etisalat:'01122447271',instapay:'01122447271',adminPass:'admin123',announcement:'',sequential:true,platformName:'منصة الأستاذ محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},load('settings',{}));
+const ADMIN_CRED_VERSION=2,ADMIN_DEFAULT_USER='Mohamed_Fathy',ADMIN_DEFAULT_PASS='Mm7772@';
+const settings=()=>{const stored=load('settings',{})||{};const s=Object.assign({price:200,etisalat:'01122447271',instapay:'01122447271',adminUser:ADMIN_DEFAULT_USER,adminPass:ADMIN_DEFAULT_PASS,credVersion:ADMIN_CRED_VERSION,announcement:'',sequential:true,platformName:'منصة الأستاذ محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},stored);if(s.credVersion!==ADMIN_CRED_VERSION){s.adminUser=ADMIN_DEFAULT_USER;s.adminPass=ADMIN_DEFAULT_PASS;s.credVersion=ADMIN_CRED_VERSION}return s};
 const users=()=>load('users',[]), requests=()=>load('requests',[]), lessons=()=>load('lessons',[]), playlists=()=>load('playlists',[]);
 const me=()=>{const id=load('session',null);return users().find(u=>u.id===id)||null};
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3400)}
@@ -142,7 +143,7 @@ $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 /* ---------- Admin ---------- */
 let adminSec='stats',editLessonId=null,coverData='',attachData='',attachName='',videoFile=null;
 const ADMIN_SECTIONS=[['stats','📊 الإحصائيات'],['requests','🧾 طلبات الدفع'],['students','🎓 الطلاب'],['lessons','🎬 الفيديوهات والدروس'],['playlists','📚 قوائم التشغيل'],['questions','💬 أسئلة الطلاب'],['quizzes','📝 الاختبارات'],['homework','📚 واجبات الطلاب'],['reports','📈 تقارير نقاط الضعف'],['settings','⚙️ الإعدادات']];
-function doAdminLogin(e){e.preventDefault();if($('aUser').value.trim()==='admin'&&$('aPass').value===settings().adminPass){save('adminSession',{logged:true,at:Date.now()});save('admin',true);go('admin')}else $('eAdmin').textContent='بيانات دخول الإدارة غير صحيحة';return false}
+function doAdminLogin(e){e.preventDefault();if($('aUser').value.trim()===settings().adminUser&&$('aPass').value===settings().adminPass){save('adminSession',{logged:true,at:Date.now()});save('admin',true);go('admin')}else $('eAdmin').textContent='بيانات دخول الإدارة غير صحيحة';return false}
 function adminLogout(){localStorage.removeItem(P+'admin');localStorage.removeItem(P+'adminSession');go('adminLogin')}
 const adminLogged=()=>{const a=load('adminSession',null);return !!((a&&a.logged)||load('admin',false))}
 function statusBadge(u){if(u.status==='approved')return isActive(u)?'<span class="badge b-ok">مشترك</span>':'<span class="badge b-no">منتهي الاشتراك</span>';return {pending:'<span class="badge b-pend">في انتظار التأكيد</span>',rejected:'<span class="badge b-no">مرفوض</span>',deactivated:'<span class="badge b-off">موقوف</span>',none:'<span class="badge b-off">لم يشترك</span>'}[u.status]||u.status}
@@ -162,7 +163,7 @@ function renderAdmin(){if(!adminLogged())return go('adminLogin');
  if(adminSec==='homework')renderHomeworkAdmin(box);
  if(adminSec==='reports')renderReportsAdmin(box);
  if(adminSec==='settings'){const s=settings();
-  box.innerHTML='<h2>⚙️ إعدادات المنصة</h2><div class="card mt"><label>سعر الاشتراك الشهري (جنيه)</label><input class="inp" id="sPrice" type="number" value="'+s.price+'"><label>رقم اتصالات كاش</label><input class="inp" id="sEtisalat" value="'+esc(s.etisalat)+'"><label>رقم انستاباي</label><input class="inp" id="sInstapay" value="'+esc(s.instapay)+'"><label style="display:flex;gap:10px;align-items:center;background:var(--soft);padding:14px;border-radius:14px"><input type="checkbox" id="sSequential" '+(s.sequential!==false?'checked':'')+' style="width:22px;height:22px"> 🔒 تفعيل ترتيب الدروس الإجباري (لا يفتح الدرس التالي إلا بعد إكمال السابق وسؤاله)</label>'+'<h3 class="mt">🎨 هوية المنصة</h3><label>اسم المنصة</label><input class="inp" id="sPlatformName" value="'+esc(s.platformName||'منصة الأستاذ محمد فتحي')+'"><label>الشعار النصي</label><input class="inp" id="sTagline" value="'+esc(s.tagline||'')+'"><label>صورة الأستاذ</label><input class="inp" type="file" accept="image/*" onchange="onBrandPhoto(this)">'+(s.teacherPhoto?'<img src="'+s.teacherPhoto+'" style="width:90px;height:90px;object-fit:cover;border-radius:50%">':'')+'<label>شعار المنصة (لوجو)</label><input class="inp" type="file" accept="image/*" onchange="onBrandLogo(this)">'+(s.logo?'<img src="'+s.logo+'" style="width:70px;height:70px;object-fit:cover;border-radius:16px">':'')+'<label>إعلان للطلاب (يظهر داخل المنصة)</label><textarea class="inp" id="sAnn" rows="2">'+esc(s.announcement||'')+'</textarea><label>كلمة مرور الإدارة</label><div class="pass"><input class="inp" id="sAdminPass" type="password" value="'+esc(s.adminPass)+'"><button type="button" class="eye" onclick="eye(\'sAdminPass\',this)">👁️</button></div><p class="small">غيّر كلمة مرور الإدارة الافتراضية لحماية لوحة التحكم.</p><button class="btn btn-teal mt" onclick="saveSettings()">حفظ الإعدادات</button></div>'+opsChecklist()}
+  box.innerHTML='<h2>⚙️ إعدادات المنصة</h2><div class="card mt"><label>سعر الاشتراك الشهري (جنيه)</label><input class="inp" id="sPrice" type="number" value="'+s.price+'"><label>رقم اتصالات كاش</label><input class="inp" id="sEtisalat" value="'+esc(s.etisalat)+'"><label>رقم انستاباي</label><input class="inp" id="sInstapay" value="'+esc(s.instapay)+'"><label style="display:flex;gap:10px;align-items:center;background:var(--soft);padding:14px;border-radius:14px"><input type="checkbox" id="sSequential" '+(s.sequential!==false?'checked':'')+' style="width:22px;height:22px"> 🔒 تفعيل ترتيب الدروس الإجباري (لا يفتح الدرس التالي إلا بعد إكمال السابق وسؤاله)</label>'+'<h3 class="mt">🎨 هوية المنصة</h3><label>اسم المنصة</label><input class="inp" id="sPlatformName" value="'+esc(s.platformName||'منصة الأستاذ محمد فتحي')+'"><label>الشعار النصي</label><input class="inp" id="sTagline" value="'+esc(s.tagline||'')+'"><label>صورة الأستاذ</label><input class="inp" type="file" accept="image/*" onchange="onBrandPhoto(this)">'+(s.teacherPhoto?'<img src="'+s.teacherPhoto+'" style="width:90px;height:90px;object-fit:cover;border-radius:50%">':'')+'<label>شعار المنصة (لوجو)</label><input class="inp" type="file" accept="image/*" onchange="onBrandLogo(this)">'+(s.logo?'<img src="'+s.logo+'" style="width:70px;height:70px;object-fit:cover;border-radius:16px">':'')+'<label>إعلان للطلاب (يظهر داخل المنصة)</label><textarea class="inp" id="sAnn" rows="2">'+esc(s.announcement||'')+'</textarea><label>اسم مستخدم الإدارة</label><input class="inp" id="sAdminUser" value="'+esc(s.adminUser||'')+'" dir="ltr" style="text-align:left" autocomplete="username"><label>كلمة مرور الإدارة</label><div class="pass"><input class="inp" id="sAdminPass" type="password" value="'+esc(s.adminPass)+'"><button type="button" class="eye" onclick="eye(\'sAdminPass\',this)">👁️</button></div><p class="small">يمكنك تغيير اسم مستخدم وكلمة مرور الإدارة من هنا لحماية لوحة التحكم.</p><button class="btn btn-teal mt" onclick="saveSettings()">حفظ الإعدادات</button></div>'+opsChecklist()}
 }
 function reqTable(rs){return '<div class="tblwrap"><table><tr><th>الطالب</th><th>هاتف الأب</th><th>الصف</th><th>المبلغ</th><th>الطريقة</th><th>صورة التحويل</th><th>الحالة</th><th>إجراء</th></tr>'+
  rs.map(r=>{const u=users().find(x=>x.id===r.userId)||{};
@@ -207,7 +208,9 @@ function addQuiz(){const q=$('qzQ').value.trim();let opts=[1,2,3,4].map(i=>$('qz
 function delQuiz(id){save('quizzes',load('quizzes',[]).filter(q=>q.id!==id));renderAdmin()}
 function saveSettings(){const s=settings();s.price=+$('sPrice').value||200;s.etisalat=$('sEtisalat').value.trim();
  s.instapay=$('sInstapay').value.trim();s.announcement=$('sAnn').value.trim();s.sequential=$('sSequential').checked;
+ if($('sAdminUser')&&$('sAdminUser').value.trim().length>=3)s.adminUser=$('sAdminUser').value.trim();else return toast('اسم مستخدم الإدارة 3 أحرف على الأقل');
  if($('sAdminPass').value.length>=6)s.adminPass=$('sAdminPass').value;else return toast('كلمة مرور الإدارة 6 أحرف على الأقل');
+ s.credVersion=ADMIN_CRED_VERSION;try{const lp=JSON.parse(localStorage.getItem(P+'settings')||'{}');lp.adminUser=s.adminUser;lp.adminPass=s.adminPass;lp.credVersion=ADMIN_CRED_VERSION;localStorage.setItem(P+'settings',JSON.stringify(lp))}catch(e){}
  if($('sPlatformName')){s.platformName=$('sPlatformName').value.trim()||s.platformName;s.tagline=$('sTagline').value.trim();if(brandPhotoData)s.teacherPhoto=brandPhotoData;if(brandLogoData)s.logo=brandLogoData;brandPhotoData='';brandLogoData=''}
   save('settings',s);applySettings();toast('تم حفظ الإعدادات ✅');renderAdmin()}
 /* Lessons admin */
@@ -346,7 +349,7 @@ let sbReady=false;
 const DEVICE_MSG='هذا الحساب مربوط بجهاز آخر، برجاء إنشاء حساب جديد أو التواصل مع الإدارة';
 DB_KEYS=['settings','users','requests','lessons','playlists','homework'];
 const LOCAL_KEYS=['questions','quizzes','certificates','attempts'];
-DB={settings:{price:200,etisalat:'01122447271',instapay:'01122447271',announcement:'',sequential:true,platformName:'منصة الأستاذ محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},users:[],requests:[],lessons:[],playlists:[],homework:[],questions:[],quizzes:[],certificates:[],attempts:[]};
+DB={settings:{price:200,etisalat:'01122447271',instapay:'01122447271',adminUser:ADMIN_DEFAULT_USER,adminPass:ADMIN_DEFAULT_PASS,credVersion:ADMIN_CRED_VERSION,announcement:'',sequential:true,platformName:'منصة الأستاذ محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},users:[],requests:[],lessons:[],playlists:[],homework:[],questions:[],quizzes:[],certificates:[],attempts:[]};
 LOCAL_KEYS.forEach(k=>{try{DB[k]=JSON.parse(localStorage.getItem(P+k)||'[]')}catch(e){DB[k]=[]}});
 let lastSynced={};const syncTimers={};
 const clone=v=>JSON.parse(JSON.stringify(v??null));
@@ -398,7 +401,7 @@ async function sbFetchAllInner(){
    else if(r.key==='payment_number'){s.etisalat=String(r.value);s.instapay=String(r.value)}
    else if(r.key==='sequential_gating')s.sequential=r.value!==false;
    else s[r.key]=r.value});
- try{const lp=JSON.parse(localStorage.getItem(P+'settings')||'{}');if(lp.adminPass)s.adminPass=lp.adminPass}catch(e){}
+ try{const lp=JSON.parse(localStorage.getItem(P+'settings')||'{}');if(lp.credVersion===ADMIN_CRED_VERSION&&lp.adminUser&&lp.adminPass){s.adminUser=lp.adminUser;s.adminPass=lp.adminPass;s.credVersion=ADMIN_CRED_VERSION}else{s.adminUser=ADMIN_DEFAULT_USER;s.adminPass=ADMIN_DEFAULT_PASS;s.credVersion=ADMIN_CRED_VERSION;lp.adminUser=ADMIN_DEFAULT_USER;lp.adminPass=ADMIN_DEFAULT_PASS;lp.credVersion=ADMIN_CRED_VERSION;localStorage.setItem(P+'settings',JSON.stringify(lp))}}catch(e){s.adminUser=ADMIN_DEFAULT_USER;s.adminPass=ADMIN_DEFAULT_PASS;s.credVersion=ADMIN_CRED_VERSION}
  DB.settings=s;sbReady=true;
  DB_KEYS.forEach(k=>lastSynced[k]=clone(DB[k]));}
 function diffArrays(oldArr,newArr){const oldMap=new Map((oldArr||[]).map(x=>[x.id,JSON.stringify(x)]));
@@ -412,7 +415,7 @@ async function syncKeyNow(k){if(!sb||!sbReady)return;const cur=clone(DB[k]);cons
     {key:'platformName',value:cur.platformName||''},{key:'tagline',value:cur.tagline||''},
     {key:'teacherPhoto',value:cur.teacherPhoto||''},{key:'logo',value:cur.logo||''}];
    const {error}=await sb.from('settings').upsert(rows);if(error)throw error;
-   try{const lp=JSON.parse(localStorage.getItem(P+'settings')||'{}');lp.adminPass=cur.adminPass||lp.adminPass||'admin123';localStorage.setItem(P+'settings',JSON.stringify(lp))}catch(e){}}
+   try{const lp=JSON.parse(localStorage.getItem(P+'settings')||'{}');lp.adminUser=cur.adminUser||ADMIN_DEFAULT_USER;lp.adminPass=cur.adminPass||ADMIN_DEFAULT_PASS;lp.credVersion=ADMIN_CRED_VERSION;localStorage.setItem(P+'settings',JSON.stringify(lp))}catch(e){}}
   else if(k==='users'){const {changed,removed}=diffArrays(old,cur);
    for(const u of changed){if(!isUUID(u.id))continue;
     try{localStorage.setItem(P+'local_'+u.id,JSON.stringify({favs:u.favs||[],answeredKeys:u.answeredKeys||[],quizScores:u.quizScores||{}}))}catch(e){}

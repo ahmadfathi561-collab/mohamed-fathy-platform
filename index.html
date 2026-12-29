@@ -206,7 +206,7 @@ const save=(k,v)=>{if(DB&&k in DB){DB[k]=v;if(DB_KEYS.includes(k))queueSync(k);e
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,7));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function seed(){} seed();
-const settings=()=>Object.assign({price:200,etisalat:'01122447271',instapay:'01122447271',adminPass:'admin123',announcement:'',sequential:true,platformName:'منصة الأستاذ محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},load('settings',{}));
+const settings=()=>Object.assign({price:200,etisalat:'01122447271',instapay:'01122447271',announcement:'',sequential:true,platformName:'منصة الأستاذ محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},load('settings',{}));
 const users=()=>load('users',[]), requests=()=>load('requests',[]), lessons=()=>load('lessons',[]), playlists=()=>load('playlists',[]);
 const me=()=>{const id=load('session',null);return users().find(u=>u.id===id)||null};
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3400)}
@@ -630,7 +630,6 @@ async function sbFetchAllInner(){
    else if(r.key==='payment_number'){s.etisalat=String(r.value);s.instapay=String(r.value)}
    else if(r.key==='sequential_gating')s.sequential=r.value!==false;
    else s[r.key]=r.value});
- try{const lp=JSON.parse(localStorage.getItem(P+'settings')||'{}');if(lp.adminPass)s.adminPass=lp.adminPass}catch(e){}
  DB.settings=s;sbReady=true;
  DB_KEYS.forEach(k=>lastSynced[k]=clone(DB[k]));}
 function diffArrays(oldArr,newArr){const oldMap=new Map((oldArr||[]).map(x=>[x.id,JSON.stringify(x)]));
@@ -644,7 +643,7 @@ async function syncKeyNow(k){if(!sb||!sbReady)return;const cur=clone(DB[k]);cons
     {key:'platformName',value:cur.platformName||''},{key:'tagline',value:cur.tagline||''},
     {key:'teacherPhoto',value:cur.teacherPhoto||''},{key:'logo',value:cur.logo||''}];
    const {error}=await sb.from('settings').upsert(rows);if(error)throw error;
-   try{const lp=JSON.parse(localStorage.getItem(P+'settings')||'{}');lp.adminPass=cur.adminPass||lp.adminPass||'admin123';localStorage.setItem(P+'settings',JSON.stringify(lp))}catch(e){}}
+}
   else if(k==='users'){const {changed,removed}=diffArrays(old,cur);
    for(const u of changed){if(!isUUID(u.id))continue;
     try{localStorage.setItem(P+'local_'+u.id,JSON.stringify({favs:u.favs||[],answeredKeys:u.answeredKeys||[],quizScores:u.quizScores||{}}))}catch(e){}
