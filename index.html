@@ -126,7 +126,10 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
  body{font-size:15px;padding-bottom:env(safe-area-inset-bottom)}
  .wrap{width:calc(100% - 20px)}
  .topin{flex-wrap:nowrap;gap:8px;padding:7px 0;min-height:52px}
- .logo{gap:7px;font-size:.95rem;white-space:nowrap;min-width:0}
+ .logo{gap:7px;font-size:.92rem;white-space:nowrap;min-width:0;flex:1 1 auto;overflow:hidden}
+ #brandName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+ #installBtn{display:none!important}
+ .nav{flex:0 0 auto}
  .mark{width:34px;height:34px;border-radius:10px;font-size:1.25rem;flex:0 0 auto}
  .nav{margin-inline-start:auto;flex-wrap:nowrap;gap:5px}
  .nav .btn,.nav .starbadge{padding:6px 9px;font-size:.8rem;white-space:nowrap}
@@ -165,7 +168,7 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
  .empty{padding:28px 16px}.empty .ic{font-size:2.2rem}
  .modal{padding:8px}.mbox{padding:16px;border-radius:18px}.mbox .x{width:36px;height:36px}
  .optbtn{padding:11px 13px;margin:7px 0}
- .toast{bottom:14px;padding:10px 16px;font-size:.9rem}
+ .toast{bottom:14px;padding:10px 16px;font-size:.9rem;border-radius:18px;max-width:calc(100vw - 28px);cursor:pointer}
  footer{padding:20px 12px;font-size:.9rem;line-height:1.8}
  th,td{padding:8px 7px;font-size:.88rem}
  .cert{padding:24px 16px}.cert h2{font-size:1.8rem}
@@ -189,7 +192,7 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 <h1>أهلًا بك في منصة<br>الأستاذ <span class="gold">محمد فتحي</span></h1>
 <p>دروس لغة عربية منظمة في قوائم تشغيل مرتبة: النحو، والقراءة والنصوص، والتعبير والإملاء — مع اختبارات قصيرة، ومتابعة لتقدمك، وإجابة عن أسئلتك داخل كل درس.</p>
 <div class="row"><button class="btn btn-gold" onclick="go('auth','register')">ابدأ الاشتراك الآن 🚀</button>
-<button class="btn btn-ghost" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">كيف أشترك؟</button></div></div>
+<button class="btn btn-ghost" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">كيف أشترك؟</button><button class="btn btn-ghost" onclick="installApp()">📱 تثبيت المنصة</button></div></div>
 <div class="hero-card"><div id="teacherPhotoBox"></div><div>اشتراك المنصة الشهري</div><div class="price"><span class="js-price">200</span> جنيه</div>
 <ul><li>✅ كل دروس وقوائم التشغيل</li><li>✅ اختبارات وقياس مستوى</li><li>✅ أسئلة داخل الدروس وردود الأستاذ</li><li>✅ متابعة تقدمك ولوحة الشرف</li></ul>
 <button class="btn btn-gold" style="width:100%" onclick="go('auth','register')">سجّل واشترك</button></div>
@@ -270,7 +273,8 @@ function seed(){} seed();
 const settings=()=>Object.assign({price:200,etisalat:'01122447271',instapay:'01122447271',announcement:'',sequential:true,platformName:'منصة الأستاذ محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},load('settings',{}));
 const users=()=>load('users',[]), requests=()=>load('requests',[]), lessons=()=>load('lessons',[]), playlists=()=>load('playlists',[]);
 const me=()=>{const id=load('session',null);return users().find(u=>u.id===id)||null};
-let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3400)}
+let toastT;function toast(m,ms){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms||3400)}
+document.addEventListener('DOMContentLoaded',()=>{const t=$('toast');if(t)t.addEventListener('click',()=>{clearTimeout(toastT);t.classList.remove('on')})});
 function applySettings(){const s=settings();document.querySelectorAll('.js-price').forEach(e=>e.textContent=s.price);
  document.querySelectorAll('.js-etisalat').forEach(e=>e.textContent=s.etisalat);document.querySelectorAll('.js-instapay').forEach(e=>e.textContent=s.instapay)}
 function navState(){const u=me();$('navGuest').style.display=u?'none':'';$('navUser').style.display=u?'':'none';const ns=$('navStars');if(ns&&u)ns.textContent='⭐ '+(u.stars||0)}
@@ -375,7 +379,7 @@ function lessonCard(l,u,locks){const pl=playlists().find(p=>p.id===l.playlistId)
  :'<button class="btn btn-teal" onclick="watch(\''+l.id+'\')">'+(pct>0&&!done?'⏩ أكمل المشاهدة':'شاهد الدرس ▶️')+'</button>')+
  '</div></article>'}
 function platNav(){const secs=[['home','🏠 الرئيسية'],['lessons','🎬 دروسي'],['playlists','📚 قوائم التشغيل'],['quizzes','📝 اختباراتي'],['homework','📚 واجباتي'],['certs','🎓 شهاداتي'],['fav','⭐ المفضلة'],['board','🏆 لوحة الشرف'],['account','👤 حسابي']];
- return '<nav class="platnav">'+secs.map(x=>'<button class="'+(platSection===x[0]?'on':'')+'" onclick="platSection=\''+x[0]+'\';renderPlatform()">'+x[1]+'</button>').join('')+'</nav>'}
+ return '<nav class="platnav">'+secs.map(x=>'<button class="'+(platSection===x[0]?'on':'')+'" onclick="platSection=\''+x[0]+'\';renderPlatform()">'+x[1]+'</button>').join('')+'<button onclick="installApp()">📱 تثبيت المنصة</button></nav>'}
 let platSearchTimer=null;
 function platSearchInput(inp){platSearch=inp.value;const pos=inp.selectionStart;clearTimeout(platSearchTimer);
  platSearchTimer=setTimeout(()=>{renderPlatform();
@@ -636,7 +640,7 @@ function showCert(id){const c=load('certificates',[]).find(x=>x.id===id);if(!c)r
 /* PWA install */
 let deferredInstall=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=$('installBtn');if(b)b.style.display=''});
-function installApp(){if(deferredInstall){deferredInstall.prompt()}else toast('لتثبيت المنصة: افتح قائمة المتصفح واختر «إضافة إلى الشاشة الرئيسية» 📱')}
+function installApp(){if(deferredInstall){deferredInstall.prompt()}else toast('لتثبيت المنصة: افتح قائمة المتصفح واختر «إضافة إلى الشاشة الرئيسية» 📱',3000)}
 if(location.protocol.startsWith('http')&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 
