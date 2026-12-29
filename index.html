@@ -112,7 +112,7 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 .cert h2{font-family:Amiri,serif;font-size:2.4rem;margin:8px 0}.cert .seal{font-size:3.4rem}
 @media print{body>*{display:none!important}.modal{display:block!important;position:static;background:#fff;padding:0}.mbox{box-shadow:none;width:100%}.mbox .x,.no-print{display:none!important}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
 <header class="top"><div class="wrap topin">
 <a class="logo" href="#" onclick="go('home');return false"><span class="mark" id="brandMark">ع</span><span id="brandName">منصة <b>محمد فتحي</b></span></a>
 <nav class="nav">
@@ -198,10 +198,11 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 <footer>منصة الأستاذ <b style="color:var(--gold2)">محمد فتحي</b> — اللغة العربية الفصحى • مدرسة الخبيري<br>بالتوفيق والنجاح لجميع طلابنا 🌟</footer>
 <script>
 const P='mf_platform_';
+var DB=null;var DB_KEYS=['settings','users','requests','lessons','playlists','homework'];
 const GRADES=['أول ابتدائي','ثاني ابتدائي','ثالث ابتدائي','رابع ابتدائي','خامس ابتدائي','سادس ابتدائي','أول إعدادي','ثاني إعدادي','ثالث إعدادي'];
 const $=id=>document.getElementById(id);
-const load=(k,d)=>{if(typeof DB!=='undefined'&&k in DB)return DB[k];try{const v=localStorage.getItem(P+k);return v?JSON.parse(v):d}catch(e){return d}};
-const save=(k,v)=>{if(typeof DB!=='undefined'&&k in DB){DB[k]=v;if(DB_KEYS.includes(k))queueSync(k);else try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}return}localStorage.setItem(P+k,JSON.stringify(v))};
+const load=(k,d)=>{if(DB&&k in DB)return DB[k];try{const v=localStorage.getItem(P+k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{if(DB&&k in DB){DB[k]=v;if(DB_KEYS.includes(k))queueSync(k);else try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}return}localStorage.setItem(P+k,JSON.stringify(v))};
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,7));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function seed(){} seed();
@@ -567,12 +568,17 @@ if(location.protocol.startsWith('http')&&'serviceWorker' in navigator){navigator
 /* ===== Supabase backend layer ===== */
 const SB_URL='https://iqxsaazfelsuaupdcgbm.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlxeHNhYXpmZWxzdWF1cGRjZ2JtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NzkxODksImV4cCI6MjExNDE1NTE4OX0.bl3q7KKYHh9CGSNlp4B0f2c2km3XGPEKwIoowPRPDtg';
-const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY):null;
+let sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY):null;
+async function ensureSb(){if(sb)return sb;
+ await new Promise(res=>{let n=0;const t=setInterval(()=>{if((window.supabase&&window.supabase.createClient)||++n>30){clearInterval(t);res()}},100)});
+ if(!sb&&window.supabase&&window.supabase.createClient)sb=window.supabase.createClient(SB_URL,SB_KEY);
+ if(!sb)throw new Error('supabase-js not loaded');return sb}
+function sbTimeout(ms){return new Promise((_,rej)=>setTimeout(()=>rej(new Error('supabase timeout')),ms))}
 let sbReady=false;
 const DEVICE_MSG='هذا الحساب مربوط بجهاز آخر، برجاء إنشاء حساب جديد أو التواصل مع الإدارة';
-const DB_KEYS=['settings','users','requests','lessons','playlists','homework'];
+DB_KEYS=['settings','users','requests','lessons','playlists','homework'];
 const LOCAL_KEYS=['questions','quizzes','certificates','attempts'];
-let DB={settings:{price:200,etisalat:'01122447271',instapay:'01122447271',announcement:'',sequential:true,platformName:'منصة الأستاذ محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},users:[],requests:[],lessons:[],playlists:[],homework:[],questions:[],quizzes:[],certificates:[],attempts:[]};
+DB={settings:{price:200,etisalat:'01122447271',instapay:'01122447271',announcement:'',sequential:true,platformName:'منصة الأستاذ محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},users:[],requests:[],lessons:[],playlists:[],homework:[],questions:[],quizzes:[],certificates:[],attempts:[]};
 LOCAL_KEYS.forEach(k=>{try{DB[k]=JSON.parse(localStorage.getItem(P+k)||'[]')}catch(e){DB[k]=[]}});
 let lastSynced={};const syncTimers={};
 const clone=v=>JSON.parse(JSON.stringify(v??null));
@@ -595,7 +601,8 @@ function mapStudent(r,prog){let local={};try{local=JSON.parse(localStorage.getIt
  expiry:r.subscription_end?new Date(r.subscription_end).getTime():null,subStart:r.subscription_start?new Date(r.subscription_start).getTime():null,
  created:r.created_at?new Date(r.created_at).getTime():Date.now(),stars:r.stars||0,deviceId:r.device_id||null,
  watched:Object.keys(prog||{}).filter(k=>prog[k].completed),favs:local.favs||[],answeredKeys:local.answeredKeys||[],quizScores:local.quizScores||{},progress:prog||{}}}
-async function sbFetchAll(){if(!sb)throw new Error('supabase-js not loaded');
+async function sbFetchAll(){await ensureSb();return Promise.race([sbFetchAllInner(),sbTimeout(8000)])}
+async function sbFetchAllInner(){
  const [st,pr,pl,ls,lq,pg,hw,se]=await Promise.all([
   sb.from('students').select('*').order('created_at',{ascending:true}),
   sb.from('payment_requests').select('*').order('created_at',{ascending:true}),
@@ -738,6 +745,7 @@ async function checkStatus(){const u=me();if(!u||!sb)return;
 
 /* init */
 $('rGrade').innerHTML=GRADES.map(g=>'<option>'+g+'</option>').join('');
+applySettings();navState();go('home');if(typeof renderFree==='function')renderFree();
 (async()=>{try{await sbFetchAll()}catch(e){sbFail(e)}
  applySettings();navState();if(typeof renderFree==='function')renderFree();
  const u=me();
