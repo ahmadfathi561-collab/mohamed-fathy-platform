@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#082f3a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="منصة محمد فتحي"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg">
-<title>منصة الأستاذ محمد فتحي | اللغة العربية الفصحى</title>
+<title>م / محمد فتحي | اللغة العربية الفصحى</title>
 <meta name="description" content="منصة الأستاذ محمد فتحي لتدريس اللغة العربية الفصحى بمدرسة الخبيري — دروس منظمة، قوائم تشغيل، اختبارات ومتابعة تقدم.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -121,6 +121,7 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 .lesson,.vid,#lessonQBox,.qbox,.cov{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #view-platform input,#view-platform textarea,#view-platform select,.modal input,.modal textarea,.modal select{-webkit-user-select:text;user-select:text}
 
+.installbar{display:none}
 /* Mobile compact (<=640px): desktop unchanged */
 @media(max-width:640px){
  body{font-size:15px;padding-bottom:env(safe-area-inset-bottom)}
@@ -129,6 +130,9 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
  .logo{gap:7px;font-size:.92rem;white-space:nowrap;min-width:0;flex:1 1 auto;overflow:hidden}
  #brandName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
  #installBtn{display:none!important}
+ .installbar{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--gold),var(--gold2));color:#17302e;padding:7px 12px;font-weight:800;font-size:.86rem}
+ .installbar button:first-child{flex:1;background:#0b3b3a;color:#fff;border:0;border-radius:999px;padding:8px 12px;font-weight:900;font-family:inherit;font-size:.88rem;cursor:pointer}
+ .installbar .x{background:transparent;border:0;font-size:1rem;cursor:pointer;color:#17302e;padding:4px 6px}
  .nav{flex:0 0 auto}
  .mark{width:34px;height:34px;border-radius:10px;font-size:1.25rem;flex:0 0 auto}
  .nav{margin-inline-start:auto;flex-wrap:nowrap;gap:5px}
@@ -177,7 +181,7 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
 <header class="top"><div class="wrap topin">
-<a class="logo" href="#" onclick="go('home');return false"><span class="mark" id="brandMark">ع</span><span id="brandName">منصة <b>محمد فتحي</b></span></a>
+<span class="logo" style="cursor:default"><span class="mark" id="brandMark">ع</span><span id="brandName">م / <b>محمد فتحي</b></span></span>
 <nav class="nav">
 <button class="btn btn-ghost btn-sm" id="installBtn" onclick="installApp()">📱<span class="hide-m"> تثبيت المنصة</span></button><button class="btn btn-ghost btn-sm" onclick="toggleDark()" title="الوضع الليلي">🌙</button>
 <span id="navGuest"><button class="btn btn-ghost btn-sm" onclick="go('auth','login')">تسجيل الدخول</button>
@@ -185,11 +189,12 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 <span id="navUser" style="display:none"><span class="starbadge" id="navStars" title="نجومك">⭐ 0</span> <button class="btn btn-gold btn-sm hide-m" onclick="enterFlow()">منصتي</button>
 <button class="btn btn-ghost btn-sm" onclick="logout()" title="تسجيل الخروج">🚪<span class="hide-m"> تسجيل الخروج</span></button></span>
 </nav></div></header>
+<div class="installbar" id="installBar"><button onclick="installApp()">📱 تثبيت المنصة على تليفونك</button><button class="x" aria-label="إغلاق" onclick="dismissInstallBar()">✕</button></div>
 
 <main id="view-home" class="view on">
 <div class="hero"><div class="wrap heroin">
 <div><span class="eyebrow" id="brandTag">مدرسة الخبيري • اللغة العربية الفصحى</span>
-<h1>أهلًا بك في منصة<br>الأستاذ <span class="gold">محمد فتحي</span></h1>
+<h1>أهلًا بك في منصة<br><span class="gold">م / محمد فتحي</span></h1>
 <p>دروس لغة عربية منظمة في قوائم تشغيل مرتبة: النحو، والقراءة والنصوص، والتعبير والإملاء — مع اختبارات قصيرة، ومتابعة لتقدمك، وإجابة عن أسئلتك داخل كل درس.</p>
 <div class="row"><button class="btn btn-gold" onclick="go('auth','register')">ابدأ الاشتراك الآن 🚀</button>
 <button class="btn btn-ghost" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">كيف أشترك؟</button><button class="btn btn-ghost" onclick="installApp()">📱 تثبيت المنصة</button></div></div>
@@ -270,7 +275,7 @@ const save=(k,v)=>{if(DB&&k in DB){DB[k]=v;if(DB_KEYS.includes(k))queueSync(k);e
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,7));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function seed(){} seed();
-const settings=()=>Object.assign({price:200,etisalat:'01122447271',instapay:'01122447271',announcement:'',sequential:true,platformName:'منصة الأستاذ محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},load('settings',{}));
+const settings=()=>Object.assign({price:200,etisalat:'01122447271',instapay:'01122447271',announcement:'',sequential:true,platformName:'م / محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},load('settings',{}));
 const users=()=>load('users',[]), requests=()=>load('requests',[]), lessons=()=>load('lessons',[]), playlists=()=>load('playlists',[]);
 const me=()=>{const id=load('session',null);return users().find(u=>u.id===id)||null};
 let toastT;function toast(m,ms){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms||3400)}
@@ -586,7 +591,7 @@ function recordAttempt(key,question,ok,lessonId){const rec={id:uid(),key,questio
   log=log.slice(-1000);
   await sb.from('settings').upsert({key:'attempts_log',value:log});
  }catch(e){console.warn('attempt sync',e)}})()}
-function applyBranding(){const s=settings();const name=s.platformName||'منصة الأستاذ محمد فتحي';
+function applyBranding(){const s=settings();let name=s.platformName||'م / محمد فتحي';if(name==='منصة الأستاذ محمد فتحي'||name==='منصة محمد فتحي')name='م / محمد فتحي';
  const bn=$('brandName');if(bn)bn.innerHTML=esc(name).replace('محمد فتحي','<b>محمد فتحي</b>');
  const bt=$('brandTag');if(bt)bt.textContent=s.tagline||'مدرسة الخبيري • اللغة العربية الفصحى';
  const bm=$('brandMark');if(bm)bm.innerHTML=s.logo?'<img src="'+s.logo+'" alt="">':'ع';
@@ -603,7 +608,7 @@ async function watchFree(id){const l=lessons().find(x=>x.id===id);if(!l)return;s
  let player='';
  if(l.videoType==='file'){const blob=await idbGet(id);player=blob?'<video controls playsinline src="'+URL.createObjectURL(blob)+'"></video>':'<div style="color:#fff;display:grid;place-items:center;height:100%;padding:20px;text-align:center">ملف الفيديو غير متاح على هذا الجهاز</div>'}
  else{const em=ytEmbed(l.videoUrl);player=em?'<iframe src="'+em+'?rel=0&playsinline=1" allowfullscreen allow="autoplay; encrypted-media"></iframe>':(/\\.(mp4|webm|mov)(\\?|$)/i.test(l.videoUrl||'')?'<video controls playsinline src="'+esc(l.videoUrl)+'"></video>':'<div style="color:#fff;display:grid;place-items:center;height:100%"><a class="btn btn-gold" target="_blank" href="'+esc(l.videoUrl)+'">فتح الدرس المجاني ▶️</a></div>')}
- $('modalBox').innerHTML='<h2 style="margin:0 40px 6px 0">🎁 '+esc(l.title)+'</h2><p class="sub">'+esc(l.desc||'')+'</p><div class="vid">'+player+watermarkHTML(settings().platformName||'منصة الأستاذ محمد فتحي')+'</div><div class="ann">أعجبك الشرح؟ اشترك الآن للوصول إلى كل الدروس بالترتيب مع الأسئلة والنجوم والواجبات ⭐</div><button class="btn btn-gold" style="width:100%" onclick="closeModal();go(\'auth\',\'register\')">اشترك الآن — <span class="js-price">'+settings().price+'</span> جنيه شهريًا 🚀</button>';
+ $('modalBox').innerHTML='<h2 style="margin:0 40px 6px 0">🎁 '+esc(l.title)+'</h2><p class="sub">'+esc(l.desc||'')+'</p><div class="vid">'+player+watermarkHTML(settings().platformName||'م / محمد فتحي')+'</div><div class="ann">أعجبك الشرح؟ اشترك الآن للوصول إلى كل الدروس بالترتيب مع الأسئلة والنجوم والواجبات ⭐</div><button class="btn btn-gold" style="width:100%" onclick="closeModal();go(\'auth\',\'register\')">اشترك الآن — <span class="js-price">'+settings().price+'</span> جنيه شهريًا 🚀</button>';
  $('modal').classList.add('on');startWatermark()}
 /* Homework */
 const homeworkList=()=>load('homework',[]);
@@ -635,11 +640,13 @@ function certSection(u){const certs=issueCertificates(u);
  (certs.length?certs.map(c=>'<div class="card mt"><div class="row"><div class="grow"><b>🎓 شهادة إتمام '+esc(c.playlistName)+'</b><div class="small">'+new Date(c.date).toLocaleDateString('ar-EG')+' • ⭐ '+(c.stars||0)+'</div></div><button class="btn btn-gold" onclick="showCert(\''+c.id+'\')">عرض وطباعة الشهادة</button></div></div>').join('')
  :'<div class="card empty mt"><div class="ic">🎓</div>أكمل قائمة تشغيل كاملة لتحصل على شهادتك الأولى</div>')}
 function showCert(id){const c=load('certificates',[]).find(x=>x.id===id);if(!c)return;
- $('modalBox').innerHTML='<div class="cert"><div class="seal">🎓</div><div>'+esc(settings().platformName||'منصة الأستاذ محمد فتحي')+'</div><h2>شهادة إتمام</h2><p>تشهد المنصة بأن الطالب</p><h2 style="font-size:2rem">'+esc(c.studentName)+'</h2><p>قد أتم بنجاح جميع دروس وأسئلة قائمة</p><h3>«'+esc(c.playlistName)+'»</h3><p>'+esc(c.grade||'')+' • ⭐ '+(c.stars||0)+' نجمة</p><p>بتاريخ '+new Date(c.date).toLocaleDateString('ar-EG')+'</p><p style="margin-top:26px">الأستاذ <b>محمد فتحي</b> — اللغة العربية الفصحى<br>مدرسة الخبيري</p></div><button class="btn btn-gold mt no-print" style="width:100%" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>';
+ $('modalBox').innerHTML='<div class="cert"><div class="seal">🎓</div><div>'+esc(settings().platformName||'م / محمد فتحي')+'</div><h2>شهادة إتمام</h2><p>تشهد المنصة بأن الطالب</p><h2 style="font-size:2rem">'+esc(c.studentName)+'</h2><p>قد أتم بنجاح جميع دروس وأسئلة قائمة</p><h3>«'+esc(c.playlistName)+'»</h3><p>'+esc(c.grade||'')+' • ⭐ '+(c.stars||0)+' نجمة</p><p>بتاريخ '+new Date(c.date).toLocaleDateString('ar-EG')+'</p><p style="margin-top:26px">الأستاذ <b>محمد فتحي</b> — اللغة العربية الفصحى<br>مدرسة الخبيري</p></div><button class="btn btn-gold mt no-print" style="width:100%" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>';
  $('modal').classList.add('on')}
 /* PWA install */
 let deferredInstall=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=$('installBtn');if(b)b.style.display=''});
+function dismissInstallBar(){const b=$('installBar');if(b)b.style.display='none';try{sessionStorage.setItem('mf_install_dismissed','1')}catch(e){}}
+(function(){try{if(sessionStorage.getItem('mf_install_dismissed')||window.matchMedia('(display-mode: standalone)').matches){const b=document.getElementById('installBar');if(b)b.style.display='none'}}catch(e){}})();
 function installApp(){if(deferredInstall){deferredInstall.prompt()}else toast('لتثبيت المنصة: افتح قائمة المتصفح واختر «إضافة إلى الشاشة الرئيسية» 📱',3000)}
 if(location.protocol.startsWith('http')&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
@@ -720,7 +727,7 @@ let sbReady=false;
 const DEVICE_MSG='هذا الحساب مربوط بجهاز آخر، برجاء إنشاء حساب جديد أو التواصل مع الإدارة';
 DB_KEYS=['settings','users','requests','lessons','playlists','homework'];
 const LOCAL_KEYS=['questions','quizzes','certificates','attempts'];
-DB={settings:{price:200,etisalat:'01122447271',instapay:'01122447271',announcement:'',sequential:true,platformName:'منصة الأستاذ محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},users:[],requests:[],lessons:[],playlists:[],homework:[],questions:[],quizzes:[],certificates:[],attempts:[]};
+DB={settings:{price:200,etisalat:'01122447271',instapay:'01122447271',announcement:'',sequential:true,platformName:'م / محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},users:[],requests:[],lessons:[],playlists:[],homework:[],questions:[],quizzes:[],certificates:[],attempts:[]};
 LOCAL_KEYS.forEach(k=>{try{DB[k]=JSON.parse(localStorage.getItem(P+k)||'[]')}catch(e){DB[k]=[]}});
 let lastSynced={};const syncTimers={};
 const clone=v=>JSON.parse(JSON.stringify(v??null));
