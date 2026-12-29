@@ -326,6 +326,12 @@ function lessonCard(l,u,locks){const pl=playlists().find(p=>p.id===l.playlistId)
  '</div></article>'}
 function platNav(){const secs=[['home','🏠 الرئيسية'],['lessons','🎬 دروسي'],['playlists','📚 قوائم التشغيل'],['quizzes','📝 اختباراتي'],['homework','📚 واجباتي'],['certs','🎓 شهاداتي'],['fav','⭐ المفضلة'],['board','🏆 لوحة الشرف'],['account','👤 حسابي']];
  return '<nav class="platnav">'+secs.map(x=>'<button class="'+(platSection===x[0]?'on':'')+'" onclick="platSection=\''+x[0]+'\';renderPlatform()">'+x[1]+'</button>').join('')+'</nav>'}
+let platSearchTimer=null;
+function platSearchInput(inp){platSearch=inp.value;const pos=inp.selectionStart;clearTimeout(platSearchTimer);
+ platSearchTimer=setTimeout(()=>{renderPlatform();
+  const refocus=()=>{const n=document.getElementById('platSearchInp');
+   if(n&&document.activeElement!==n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}};
+  refocus();requestAnimationFrame(refocus);setTimeout(refocus,60)},180)}
 function renderPlatform(){const u=me();if(!u)return go('auth','login');if(!isActive(u))return enterFlow();
  navState();
  const ls=myLessons(u),locks=lockMap(u);issueCertificates(u);
@@ -348,7 +354,7 @@ function renderPlatform(){const u=me();if(!u)return go('auth','login');if(!isAct
  else if(platSection==='lessons'||platSection==='fav'){
   let shown=ls.filter(l=>(platSection==='fav'?(u.favs||[]).includes(l.id):(platFilter==='all'||l.playlistId===platFilter))&&(l.title+' '+(l.desc||'')).includes(platSearch));
   body='<h2>'+(platSection==='fav'?'⭐ المفضلة':'🎬 دروسي بالترتيب')+'</h2><p class="small">الدروس مرتبة بترتيب الأستاذ، وكل درس يفتح بعد إكمال الدرس السابق وسؤاله.</p>'+
-  '<div class="row mt"><input class="inp grow" placeholder="🔍 ابحث عن درس..." value="'+esc(platSearch)+'" oninput="platSearch=this.value;renderPlatform();const i=document.querySelector(\'.platnav\');this.focus();this.setSelectionRange(this.value.length,this.value.length)"></div>'+
+  '<div class="row mt"><input class="inp grow" placeholder="🔍 ابحث عن درس..." value="'+esc(platSearch)+'" id="platSearchInp" oninput="platSearchInput(this)"></div>'+
   (platSection==='lessons'?'<div class="chips"><button class="chip '+(platFilter==='all'?'on':'')+'" onclick="platFilter=\'all\';renderPlatform()">كل القوائم</button>'+
    visiblePlaylists(u).map(pl=>'<button class="chip '+(platFilter===pl.id?'on':'')+'" onclick="platFilter=\''+pl.id+'\';renderPlatform()">'+esc(pl.name)+'</button>').join('')+'</div>':'')+
   (shown.length?'<div class="lessons mt">'+shown.map(l=>lessonCard(l,u,locks)).join('')+'</div>':'<div class="card empty mt"><div class="ic">🔍</div>لا توجد دروس هنا بعد</div>');
@@ -517,7 +523,15 @@ function watermarkHTML(txt){return '<div class="wm" id="wm" style="top:12px;inse
 let wmTimer=null;
 function startWatermark(){clearInterval(wmTimer);const pos=[['12px','12px','auto','auto'],['12px','auto','12px','auto'],['auto','12px','auto','14%'],['auto','auto','12px','14%'],['42%','38%','auto','auto']];let i=0;
  wmTimer=setInterval(()=>{const w=$('wm');if(!w){clearInterval(wmTimer);return}const p=pos[i++%pos.length];w.style.top=p[0];w.style.insetInlineStart=p[1];w.style.insetInlineEnd=p[2];w.style.bottom=p[3]},4000)}
-function recordAttempt(key,question,ok,lessonId){const a=load('attempts',[]);a.push({id:uid(),key,question,ok:!!ok,lessonId:lessonId||'',userId:(me()||{}).id||'',date:Date.now()});save('attempts',a)}
+function recordAttempt(key,question,ok,lessonId){const rec={id:uid(),key,question,ok:!!ok,lessonId:lessonId||'',userId:(me()||{}).id||'',date:Date.now()};
+ const a=load('attempts',[]);a.push(rec);save('attempts',a);
+ (async()=>{try{await ensureSb();if(!sb)return;
+  const cur=await sb.from('settings').select('value').eq('key','attempts_log').maybeSingle();
+  let log=(cur.data&&Array.isArray(cur.data.value))?cur.data.value:[];
+  if(!log.some(x=>x.id===rec.id))log.push(rec);
+  log=log.slice(-1000);
+  await sb.from('settings').upsert({key:'attempts_log',value:log});
+ }catch(e){console.warn('attempt sync',e)}})()}
 function applyBranding(){const s=settings();const name=s.platformName||'منصة الأستاذ محمد فتحي';
  const bn=$('brandName');if(bn)bn.innerHTML=esc(name).replace('محمد فتحي','<b>محمد فتحي</b>');
  const bt=$('brandTag');if(bt)bt.textContent=s.tagline||'مدرسة الخبيري • اللغة العربية الفصحى';
@@ -704,7 +718,11 @@ async function sbFetchAllInner(){
    else if(r.key==='payment_number'){s.etisalat=String(r.value);s.instapay=String(r.value)}
    else if(r.key==='sequential_gating')s.sequential=r.value!==false;
    else s[r.key]=r.value});
- DB.settings=s;sbReady=true;
+ DB.settings=s;
+ if(Array.isArray(s.attempts_log)){const seen=new Set(DB.attempts.map(x=>x.id));
+  s.attempts_log.forEach(x=>{if(!seen.has(x.id))DB.attempts.push(x)});
+  try{localStorage.setItem(P+'attempts',JSON.stringify(DB.attempts.slice(-1000)))}catch(e){}}
+ sbReady=true;
  DB_KEYS.forEach(k=>lastSynced[k]=clone(DB[k]));}
 function diffArrays(oldArr,newArr){const oldMap=new Map((oldArr||[]).map(x=>[x.id,JSON.stringify(x)]));
  const newIds=new Set((newArr||[]).map(x=>x.id));

@@ -310,6 +310,12 @@ function gradeHomework(id){const hw=load('homework',[]);const h=hw.find(x=>x.id=
  toast('تم حفظ تصحيح الواجب ✅');renderAdmin()}
 function renderReportsAdmin(box){const attempts=load('attempts',[]);const byKey={};
  attempts.forEach(a=>{byKey[a.key]=byKey[a.key]||{question:a.question,right:0,wrong:0};a.ok?byKey[a.key].right++:byKey[a.key].wrong++});
+ // Fallback/merge: derive correct answers from synced progress.question_answered
+ // (attempts recorded before attempts_log sync, or on another device)
+ lessons().forEach(l=>{(l.questions||[]).forEach((q,qi)=>{const key='lesson:'+l.id+':'+qi;
+  const derived=users().filter(u=>(((u.progress||{})[l.id])||{}).questionDone).length;
+  if(derived>0&&!byKey[key])byKey[key]={question:q.q,right:derived,wrong:0,derived:true};
+  else if(derived>0&&byKey[key]&&byKey[key].right<derived)byKey[key].right=derived})});
  const rows=Object.values(byKey).sort((a,b)=>b.wrong-a.wrong);
  const us=users().filter(u=>u.status==='approved');const ls=lessons();
  const plRows=playlists().map(pl=>{const items=ls.filter(l=>l.playlistId===pl.id);
@@ -319,7 +325,7 @@ function renderReportsAdmin(box){const attempts=load('attempts',[]);const byKey=
   return '<tr><td><b>'+esc(pl.name)+'</b><div class="small">'+(GRADES.includes(pl.grade)?esc(pl.grade):'⚠️ يحتاج تحديد الصف')+'</div></td><td>'+items.length+'</td><td>'+eligible.length+'</td><td><b>'+pct+'%</b><div class="bar mt"><i style="width:'+pct+'%"></i></div></td></tr>'}).join('');
  const certs=load('certificates',[]).slice().reverse();
  box.innerHTML='<h2>📈 تقارير نقاط الضعف والإنجاز</h2>'+
- '<div class="card mt"><h3>🎯 الأسئلة الأكثر خطأ</h3>'+(rows.length?'<div class="tblwrap"><table><tr><th>السؤال</th><th>إجابات صحيحة</th><th>إجابات خاطئة</th><th>نسبة الخطأ</th></tr>'+
+ '<div class="card mt"><h3>🎯 الأسئلة الأكثر خطأ</h3><p class="small">الإجابات تُسجَّل من أجهزة الطلاب وتظهر هنا؛ والإجابات الصحيحة الأقدم تُحسب من تقدم الدروس المسجل.</p>'+(rows.length?'<div class="tblwrap"><table><tr><th>السؤال</th><th>إجابات صحيحة</th><th>إجابات خاطئة</th><th>نسبة الخطأ</th></tr>'+
   rows.map(r=>'<tr><td>'+esc(r.question)+'</td><td>✅ '+r.right+'</td><td>❌ '+r.wrong+'</td><td><b>'+Math.round(r.wrong/(r.right+r.wrong)*100)+'%</b></td></tr>').join('')+'</table></div>'
   :'<p class="small">لا توجد إجابات مسجلة بعد. ستظهر هنا الأسئلة التي يخطئ فيها الطلاب أكثر.</p>')+'</div>'+
  '<div class="card mt"><h3>📚 نسبة إكمال قوائم التشغيل</h3><div class="tblwrap"><table><tr><th>القائمة</th><th>الدروس</th><th>الطلاب المؤهلون</th><th>الإكمال</th></tr>'+plRows+'</table></div></div>'+
@@ -402,7 +408,7 @@ async function sbFetchAllInner(){
    else if(r.key==='sequential_gating')s.sequential=r.value!==false;
    else s[r.key]=r.value});
  try{const lp=JSON.parse(localStorage.getItem(P+'settings')||'{}');if(lp.credVersion===ADMIN_CRED_VERSION&&lp.adminUser&&lp.adminPass){s.adminUser=lp.adminUser;s.adminPass=lp.adminPass;s.credVersion=ADMIN_CRED_VERSION}else{s.adminUser=ADMIN_DEFAULT_USER;s.adminPass=ADMIN_DEFAULT_PASS;s.credVersion=ADMIN_CRED_VERSION;lp.adminUser=ADMIN_DEFAULT_USER;lp.adminPass=ADMIN_DEFAULT_PASS;lp.credVersion=ADMIN_CRED_VERSION;localStorage.setItem(P+'settings',JSON.stringify(lp))}}catch(e){s.adminUser=ADMIN_DEFAULT_USER;s.adminPass=ADMIN_DEFAULT_PASS;s.credVersion=ADMIN_CRED_VERSION}
- DB.settings=s;sbReady=true;
+ DB.settings=s;(()=>{const s2=DB.settings;if(s2&&Array.isArray(s2.attempts_log)){const seen=new Set(DB.attempts.map(x=>x.id));s2.attempts_log.forEach(x=>{if(!seen.has(x.id))DB.attempts.push(x)})}})();sbReady=true;
  DB_KEYS.forEach(k=>lastSynced[k]=clone(DB[k]));}
 function diffArrays(oldArr,newArr){const oldMap=new Map((oldArr||[]).map(x=>[x.id,JSON.stringify(x)]));
  const newIds=new Set((newArr||[]).map(x=>x.id));
