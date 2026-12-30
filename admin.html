@@ -128,7 +128,7 @@ const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Mat
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function seed(){} seed();
 const ADMIN_CRED_VERSION=2,ADMIN_DEFAULT_USER='Mohamed_Fathy',ADMIN_DEFAULT_PASS='Mm7772@';
-const settings=()=>{const stored=load('settings',{})||{};const s=Object.assign({price:200,etisalat:'01122447271',instapay:'01122447271',adminUser:ADMIN_DEFAULT_USER,adminPass:ADMIN_DEFAULT_PASS,credVersion:ADMIN_CRED_VERSION,announcement:'',sequential:true,platformName:'م / محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},stored);if(s.credVersion!==ADMIN_CRED_VERSION){s.adminUser=ADMIN_DEFAULT_USER;s.adminPass=ADMIN_DEFAULT_PASS;s.credVersion=ADMIN_CRED_VERSION}return s};
+const settings=()=>{const stored=load('settings',{})||{};const s=Object.assign({price:300,etisalat:'01122447271',instapay:'01122447271',adminUser:ADMIN_DEFAULT_USER,adminPass:ADMIN_DEFAULT_PASS,credVersion:ADMIN_CRED_VERSION,announcement:'',sequential:true,platformName:'م / محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},stored);if(s.credVersion!==ADMIN_CRED_VERSION){s.adminUser=ADMIN_DEFAULT_USER;s.adminPass=ADMIN_DEFAULT_PASS;s.credVersion=ADMIN_CRED_VERSION}return s};
 const users=()=>load('users',[]), requests=()=>load('requests',[]), lessons=()=>load('lessons',[]), playlists=()=>load('playlists',[]);
 const me=()=>{const id=load('session',null);return users().find(u=>u.id===id)||null};
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3400)}
@@ -237,7 +237,7 @@ function addQuiz(){const q=$('qzQ').value.trim();let opts=[1,2,3,4].map(i=>$('qz
  const qs=load('quizzes',[]);qs.push({id:uid(),playlistId:plId,q,options:opts,correct:opts.indexOf(correctText)});save('quizzes',qs);toast('تمت إضافة السؤال ✅');renderAdmin()})}
 function delQuiz(id){const q0=load('quizzes',[]).find(q=>q.id===id);confirmAction('حذف سؤال الاختبار','هل أنت متأكد من حذف السؤال «'+(q0?q0.q:'')+'» نهائيًا؟','تأكيد الحذف 🗑️',true,()=>{save('quizzes',load('quizzes',[]).filter(q=>q.id!==id));toast('تم حذف السؤال');renderAdmin()})}
 function saveSettings(){const cur=settings();
- const price=+$('sPrice').value||200,etisalat=$('sEtisalat').value.trim(),instapay=$('sInstapay').value.trim(),announcement=$('sAnn').value.trim(),sequential=$('sSequential').checked;
+ const price=+$('sPrice').value||300,etisalat=$('sEtisalat').value.trim(),instapay=$('sInstapay').value.trim(),announcement=$('sAnn').value.trim(),sequential=$('sSequential').checked;
  const adminUser=$('sAdminUser')?$('sAdminUser').value.trim():cur.adminUser;
  if(adminUser.length<3)return toast('اسم مستخدم الإدارة 3 أحرف على الأقل');
  const adminPass=$('sAdminPass').value;
@@ -398,7 +398,7 @@ let sbReady=false;
 const DEVICE_MSG='هذا الحساب مربوط بجهاز آخر، برجاء إنشاء حساب جديد أو التواصل مع الإدارة';
 DB_KEYS=['settings','users','requests','lessons','playlists','homework'];
 const LOCAL_KEYS=['questions','quizzes','certificates','attempts'];
-DB={settings:{price:200,etisalat:'01122447271',instapay:'01122447271',adminUser:ADMIN_DEFAULT_USER,adminPass:ADMIN_DEFAULT_PASS,credVersion:ADMIN_CRED_VERSION,announcement:'',sequential:true,platformName:'م / محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},users:[],requests:[],lessons:[],playlists:[],homework:[],questions:[],quizzes:[],certificates:[],attempts:[]};
+DB={settings:{price:300,etisalat:'01122447271',instapay:'01122447271',adminUser:ADMIN_DEFAULT_USER,adminPass:ADMIN_DEFAULT_PASS,credVersion:ADMIN_CRED_VERSION,announcement:'',sequential:true,platformName:'م / محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},users:[],requests:[],lessons:[],playlists:[],homework:[],questions:[],quizzes:[],certificates:[],attempts:[]};
 LOCAL_KEYS.forEach(k=>{try{DB[k]=JSON.parse(localStorage.getItem(P+k)||'[]')}catch(e){DB[k]=[]}});
 let lastSynced={};const syncTimers={};
 const clone=v=>JSON.parse(JSON.stringify(v??null));
@@ -446,7 +446,7 @@ async function sbFetchAllInner(){
  DB.homework=(hw.data||[]).map(r=>({id:r.id,userId:r.student_id,studentName:nameBy[r.student_id]||'',lessonId:r.lesson_id,file:r.file_url||'',
   score:r.score??'',comment:r.comment||'',status:r.graded?'graded':'pending',starAwarded:!!r.graded,date:r.created_at?new Date(r.created_at).getTime():Date.now()}));
  const s=Object.assign({},DB.settings);(se.data||[]).forEach(r=>{
-   if(r.key==='price')s.price=+r.value||200;
+   if(r.key==='price')s.price=+r.value||300;
    else if(r.key==='payment_number'){s.etisalat=String(r.value);s.instapay=String(r.value)}
    else if(r.key==='sequential_gating')s.sequential=r.value!==false;
    else s[r.key]=r.value});
@@ -483,7 +483,7 @@ async function syncKeyNow(k){if(!sb||!sbReady)return;const cur=clone(DB[k]);cons
   else if(k==='requests'){const {changed,removed}=diffArrays(old,cur);
    for(const r0 of changed){if(!isUUID(r0.id)||!isUUID(r0.userId))continue;
     const shot=await uploadDataUrl(r0.screenshot,'payments');
-    const row={id:r0.id,student_id:r0.userId,amount:r0.amount||200,method:r0.method||'etisalat_cash',screenshot_url:shot,status:r0.status||'pending'};
+    const row={id:r0.id,student_id:r0.userId,amount:r0.amount||300,method:r0.method||'etisalat_cash',screenshot_url:shot,status:r0.status||'pending'};
     const r=await sb.from('payment_requests').upsert(row);if(r.error)throw r.error;
     const live=DB.requests.find(x=>x.id===r0.id);if(live&&shot)live.screenshot=shot}
    for(const r0 of removed){if(isUUID(r0.id)){const r=await sb.from('payment_requests').delete().eq('id',r0.id);if(r.error)throw r.error}}}

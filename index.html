@@ -203,7 +203,7 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 <p>دروس لغة عربية منظمة في قوائم تشغيل مرتبة: النحو، والقراءة والنصوص، والتعبير والإملاء — مع اختبارات قصيرة، ومتابعة لتقدمك، وإجابة عن أسئلتك داخل كل درس.</p>
 <div class="row"><button class="btn btn-gold" onclick="go('auth','register')">ابدأ الاشتراك الآن 🚀</button>
 <button class="btn btn-ghost" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">كيف أشترك؟</button><button class="btn btn-ghost" onclick="installApp()">📱 تثبيت المنصة</button></div></div>
-<div class="hero-card"><div id="teacherPhotoBox"></div><div>اشتراك المنصة الشهري</div><div class="price"><span class="js-price">200</span> جنيه</div>
+<div class="hero-card"><div id="teacherPhotoBox"></div><div>اشتراك المنصة الشهري</div><div class="price"><span class="js-price">300</span> جنيه</div>
 <ul><li>✅ كل دروس وقوائم التشغيل</li><li>✅ اختبارات وقياس مستوى</li><li>✅ أسئلة داخل الدروس وردود الأستاذ</li><li>✅ متابعة تقدمك ولوحة الشرف</li></ul>
 <button class="btn btn-gold" style="width:100%" onclick="go('auth','register')">سجّل واشترك</button></div>
 </div></div>
@@ -218,7 +218,7 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 <section id="how" style="background:var(--soft)"><div class="wrap"><div class="sec-head"><h2>كيف تشترك؟</h2><p>أربع خطوات بسيطة وتدخل المنصة</p></div>
 <div class="steps">
 <div class="card step"><div class="n">1</div><h3>سجّل حسابك</h3><p>اسمك الثنائي ورقم هاتف والدك وصفك الدراسي وكلمة مرور.</p></div>
-<div class="card step"><div class="n">2</div><h3>حوّل الاشتراك</h3><p><span class="js-price">200</span> جنيه شهريًا عبر اتصالات كاش أو انستاباي على <b dir="ltr">01122447271</b></p></div>
+<div class="card step"><div class="n">2</div><h3>حوّل الاشتراك</h3><p><span class="js-price">300</span> جنيه شهريًا عبر اتصالات كاش أو انستاباي على <b dir="ltr">01122447271</b></p></div>
 <div class="card step"><div class="n">3</div><h3>ارفع صورة التحويل</h3><p>أرسل لقطة شاشة التحويل من صفحة الاشتراك.</p></div>
 <div class="card step"><div class="n">4</div><h3>ادخل المنصة</h3><p>بعد تأكيد الدفع خلال 10 إلى 15 دقيقة تفتح المنصة تلقائيًا.</p></div>
 </div></div></section>
@@ -244,7 +244,7 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 <main id="view-subscribe" class="view"><div class="wrap"><div class="panel wide">
 <h2>الاشتراك في المنصة</h2><p class="sub" id="subHello"></p>
 <div class="paybox"><div class="row"><div class="grow"><b>قيمة الاشتراك الشهري</b><div class="small">يُفعَّل الاشتراك لمدة 30 يومًا من تاريخ تأكيد الدفع.</div></div>
-<div style="font-size:2rem;font-weight:900;color:var(--teal)"><span class="js-price">200</span> جنيه</div></div>
+<div style="font-size:2rem;font-weight:900;color:var(--teal)"><span class="js-price">300</span> جنيه</div></div>
 <div class="payrow"><span style="font-size:1.5rem">📱</span><div class="grow"><b>اتصالات كاش</b><div class="num js-etisalat">01122447271</div></div><button class="btn btn-light btn-sm" onclick="copyNum('etisalat')">نسخ الرقم</button></div>
 <div class="payrow"><span style="font-size:1.5rem">🏦</span><div class="grow"><b>انستاباي InstaPay</b><div class="num js-instapay">01122447271</div></div><button class="btn btn-light btn-sm" onclick="copyNum('instapay')">نسخ الرقم</button></div>
 <p class="small">حوّل المبلغ على أيٍّ من الرقمين، ثم ارفع صورة التحويل بالأسفل واضغط «تأكيد الدفع».</p></div>
@@ -282,7 +282,7 @@ const save=(k,v)=>{if(DB&&k in DB){DB[k]=v;if(DB_KEYS.includes(k))queueSync(k);e
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,7));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function seed(){} seed();
-const settings=()=>Object.assign({price:200,etisalat:'01122447271',instapay:'01122447271',announcement:'',sequential:true,platformName:'م / محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},load('settings',{}));
+const settings=()=>Object.assign({price:300,etisalat:'01122447271',instapay:'01122447271',announcement:'',sequential:true,platformName:'م / محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},load('settings',{}));
 const users=()=>load('users',[]), requests=()=>load('requests',[]), lessons=()=>load('lessons',[]), playlists=()=>load('playlists',[]);
 const me=()=>{const id=load('session',null);return users().find(u=>u.id===id)||null};
 let toastT;function toast(m,ms){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms||3400)}
@@ -758,7 +758,7 @@ let sbReady=false;
 const DEVICE_MSG='هذا الحساب مربوط بجهاز آخر، برجاء إنشاء حساب جديد أو التواصل مع الإدارة';
 DB_KEYS=['settings','users','requests','lessons','playlists','homework'];
 const LOCAL_KEYS=['questions','quizzes','certificates','attempts'];
-DB={settings:{price:200,etisalat:'01122447271',instapay:'01122447271',announcement:'',sequential:true,platformName:'م / محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},users:[],requests:[],lessons:[],playlists:[],homework:[],questions:[],quizzes:[],certificates:[],attempts:[]};
+DB={settings:{price:300,etisalat:'01122447271',instapay:'01122447271',announcement:'',sequential:true,platformName:'م / محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},users:[],requests:[],lessons:[],playlists:[],homework:[],questions:[],quizzes:[],certificates:[],attempts:[]};
 LOCAL_KEYS.forEach(k=>{try{DB[k]=JSON.parse(localStorage.getItem(P+k)||'[]')}catch(e){DB[k]=[]}});
 let lastSynced={};const syncTimers={};
 const clone=v=>JSON.parse(JSON.stringify(v??null));
@@ -806,7 +806,7 @@ async function sbFetchAllInner(){
  DB.homework=(hw.data||[]).map(r=>({id:r.id,userId:r.student_id,studentName:nameBy[r.student_id]||'',lessonId:r.lesson_id,file:r.file_url||'',
   score:r.score??'',comment:r.comment||'',status:r.graded?'graded':'pending',starAwarded:!!r.graded,date:r.created_at?new Date(r.created_at).getTime():Date.now()}));
  const s=Object.assign({},DB.settings);(se.data||[]).forEach(r=>{
-   if(r.key==='price')s.price=+r.value||200;
+   if(r.key==='price')s.price=+r.value||300;
    else if(r.key==='payment_number'){s.etisalat=String(r.value);s.instapay=String(r.value)}
    else if(r.key==='sequential_gating')s.sequential=r.value!==false;
    else s[r.key]=r.value});
@@ -846,7 +846,7 @@ async function syncKeyNow(k){if(!sb||!sbReady)return;const cur=clone(DB[k]);cons
   else if(k==='requests'){const {changed,removed}=diffArrays(old,cur);
    for(const r0 of changed){if(!isUUID(r0.id)||!isUUID(r0.userId))continue;
     const shot=await uploadDataUrl(r0.screenshot,'payments');
-    const row={id:r0.id,student_id:r0.userId,amount:r0.amount||200,method:r0.method||'etisalat_cash',screenshot_url:shot,status:r0.status||'pending'};
+    const row={id:r0.id,student_id:r0.userId,amount:r0.amount||300,method:r0.method||'etisalat_cash',screenshot_url:shot,status:r0.status||'pending'};
     const r=await sb.from('payment_requests').upsert(row);if(r.error)throw r.error;
     const live=DB.requests.find(x=>x.id===r0.id);if(live&&shot)live.screenshot=shot}
    for(const r0 of removed){if(isUUID(r0.id)){const r=await sb.from('payment_requests').delete().eq('id',r0.id);if(r.error)throw r.error}}}
