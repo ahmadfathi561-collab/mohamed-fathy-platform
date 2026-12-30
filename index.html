@@ -207,7 +207,6 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 <ul><li>✅ كل دروس وقوائم التشغيل</li><li>✅ اختبارات وقياس مستوى</li><li>✅ أسئلة داخل الدروس وردود الأستاذ</li><li>✅ متابعة تقدمك ولوحة الشرف</li></ul>
 <button class="btn btn-gold" style="width:100%" onclick="go('auth','register')">سجّل واشترك</button></div>
 </div></div>
-<section style="padding-bottom:0"><div class="wrap" id="freeBox"></div></section>
 <section><div class="wrap"><div class="sec-head"><h2>لماذا المنصة؟</h2><p>تجربة تعليمية مرتبة تجعل المذاكرة أسهل وأمتع</p></div>
 <div class="grid">
 <div class="card feat"><div class="ic">🎬</div><h3>دروس فيديو منظمة</h3><p>كل درس في قائمة تشغيله بالترتيب، مع صورة غلاف ووصف واضح ومرفقات.</p></div>
@@ -396,7 +395,7 @@ function lessonCard(l,u,locks){const pl=playlists().find(p=>p.id===l.playlistId)
  (done?'<span class="badge b-pend">✓ مكتمل</span>':lockedBy?'<span class="badge b-no">🔒 مقفل</span>':'')+
  '<span class="grow"></span><button class="fav" title="المفضلة" onclick="toggleFav(\''+l.id+'\')">'+(fav?'⭐':'☆')+'</button></div>'+
  '<h3>'+esc(l.title)+'</h3><p>'+esc(l.desc||'')+'</p>'+
- '<div class="small">'+esc(l.grade||'')+(l.questions&&l.questions.length?' • سؤال بعد الدرس 📝':'')+(l.homework?' • واجب 📚':'')+(l.free?' • 🎁 مجاني تجريبي':'')+'</div>'+
+ '<div class="small">'+esc(l.grade||'')+(l.questions&&l.questions.length?' • سؤال بعد الدرس 📝':'')+(l.homework?' • واجب 📚':'')+'</div>'+
  '<div class="bar" title="نسبة المشاهدة"><i style="width:'+pct+'%"></i></div><div class="small">شاهدت '+pct+'%'+(pr.dur?' • '+fmtT(pr.max)+' / '+fmtT(pr.dur):'')+'</div>'+
  (lockedBy?'<button class="btn btn-light" onclick="watch(\''+l.id+'\')">🔒 أكمل الدرس السابق أولًا</button>'
  :'<button class="btn btn-teal" onclick="watch(\''+l.id+'\')">'+(pct>0&&!done?'⏩ أكمل المشاهدة':'شاهد الدرس ▶️')+'</button>')+
@@ -598,8 +597,8 @@ function submitQuiz(plId){const qs0=load('quizzes',[]).filter(q=>q.playlistId===
 function closeModal(){stopPlayer();$('modal').classList.remove('on');$('modalBox').innerHTML='';if($('view-platform').classList.contains('on'))renderPlatform()}
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 
-/* ===== Enhancements: grades, free preview, watermark, device, homework, certificates, branding, PWA ===== */
-function visibleLesson(l,u){if(!GRADES.includes(l.grade))return false;if(!u)return !!l.free;return l.grade===u.grade}
+/* ===== Enhancements: grades, watermark, device, homework, certificates, branding, PWA ===== */
+function visibleLesson(l,u){if(!GRADES.includes(l.grade))return false;if(!u)return false;return l.grade===u.grade}
 function visiblePlaylists(u){if(!u)return[];return playlists().filter(pl=>pl.grade===u.grade)}
 function myLessons(u){return sortedLessons().filter(l=>visibleLesson(l,u))}
 function deviceId(){let d=localStorage.getItem(P+'deviceId');if(!d){d='dev-'+uid()+'-'+Math.random().toString(36).slice(2,8);localStorage.setItem(P+'deviceId',d)}return d}
@@ -628,18 +627,7 @@ function applyBranding(){const s=settings();let name=s.platformName||'م / مح�
  const tp=$('teacherPhotoBox');if(tp)tp.innerHTML=s.teacherPhoto?'<img class="teacher-photo" src="'+s.teacherPhoto+'" alt="الأستاذ محمد فتحي">':'<div class="teacher-init">م</div>';
  document.title=name+' | اللغة العربية الفصحى'}
 const _applySettings0=applySettings;
-applySettings=function(){_applySettings0();applyBranding();renderFree()};
-function renderFree(){const box=$('freeBox');if(!box)return;const free=sortedLessons().filter(l=>l.free&&GRADES.includes(l.grade));
- box.innerHTML=free.length?'<div class="sec-head"><h2>🎁 درس مجاني تجريبي</h2><p>شاهد درسًا مجانيًا قبل الاشتراك وتعرّف على أسلوب الشرح</p></div><div class="lessons">'+free.map(l=>{
-  const pl=playlists().find(p=>p.id===l.playlistId);
-  return '<article class="lesson fadein"><div class="cov" onclick="watchFree(\''+l.id+'\')">'+(l.cover?'<img src="'+l.cover+'" alt="">':'')+'<span class="play">▶️</span></div><div class="bd"><div class="row"><span class="badge b-ok">🎁 مجاني تجريبي</span><span class="badge b-off">'+esc(pl?pl.name:'')+'</span><span class="badge b-off">'+esc(l.grade)+'</span></div><h3>'+esc(l.title)+'</h3><p>'+esc(l.desc||'')+'</p><button class="btn btn-gold" onclick="watchFree(\''+l.id+'\')">شاهد الدرس المجاني ▶️</button></div></article>'}).join('')+'</div>'
- :'<div class="sec-head"><h2>🎁 درس مجاني تجريبي</h2><p>سيضيف الأستاذ درسًا مجانيًا هنا قريبًا لتجربة المنصة قبل الاشتراك.</p></div>'}
-async function watchFree(id){const l=lessons().find(x=>x.id===id);if(!l)return;stopPlayer();
- let player='';
- if(l.videoType==='file'){const blob=await idbGet(id);player=blob?'<video controls playsinline src="'+URL.createObjectURL(blob)+'"></video>':'<div style="color:#fff;display:grid;place-items:center;height:100%;padding:20px;text-align:center">ملف الفيديو غير متاح على هذا الجهاز</div>'}
- else{const em=ytEmbed(l.videoUrl);player=em?'<iframe src="'+em+'?rel=0&playsinline=1" allowfullscreen allow="autoplay; encrypted-media"></iframe>':(/\\.(mp4|webm|mov)(\\?|$)/i.test(l.videoUrl||'')?'<video controls playsinline src="'+esc(l.videoUrl)+'"></video>':'<div style="color:#fff;display:grid;place-items:center;height:100%"><a class="btn btn-gold" target="_blank" href="'+esc(l.videoUrl)+'">فتح الدرس المجاني ▶️</a></div>')}
- $('modalBox').innerHTML='<h2 style="margin:0 40px 6px 0">🎁 '+esc(l.title)+'</h2><p class="sub">'+esc(l.desc||'')+'</p><div class="vid">'+player+watermarkHTML(settings().platformName||'م / محمد فتحي')+'</div><div class="ann">أعجبك الشرح؟ اشترك الآن للوصول إلى كل الدروس بالترتيب مع الأسئلة والنجوم والواجبات ⭐</div><button class="btn btn-gold" style="width:100%" onclick="closeModal();go(\'auth\',\'register\')">اشترك الآن — <span class="js-price">'+settings().price+'</span> جنيه شهريًا 🚀</button>';
- $('modal').classList.add('on');startWatermark()}
+applySettings=function(){_applySettings0();applyBranding()};
 /* Homework */
 const homeworkList=()=>load('homework',[]);
 function homeworkHTML(l,u){if(!l.homework)return'';
@@ -696,7 +684,7 @@ function guardActive(){
  if(document.querySelector('.cert'))return false; /* certificate print/view stays usable */
  const plat=$('view-platform'),modal=$('modal');
  if(plat&&plat.classList.contains('on'))return true;
- if(modal&&modal.classList.contains('on')&&modal.querySelector('.vid'))return true; /* lesson / free-preview watch */
+ if(modal&&modal.classList.contains('on')&&modal.querySelector('.vid'))return true; /* lesson watch */
  return false}
 function guardEditable(el){return !!(el&&(el.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(el.tagName)))}
 function guardToast(){const now=Date.now();if(now-guardToastAt<2500)return;guardToastAt=now;
@@ -801,7 +789,7 @@ async function sbFetchAllInner(){
  DB.playlists=(pl.data||[]).map(r=>({id:r.id,name:r.title,desc:'',grade:r.grade,order:r.sort_order||0}));
  const qBy={};(lq.data||[]).forEach(q=>{qBy[q.lesson_id]=qBy[q.lesson_id]||[];qBy[q.lesson_id].push({id:q.id,q:q.question,options:q.options||[],correct:q.correct_index})});
  DB.lessons=(ls.data||[]).map(r=>({id:r.id,playlistId:r.playlist_id,title:r.title,desc:r.description||'',grade:r.grade,order:r.sort_order||0,
-  cover:r.cover_url||'',videoUrl:r.video_url||'',videoType:'link',free:!!r.is_free_preview,homework:r.homework_prompt||'',
+  cover:r.cover_url||'',videoUrl:r.video_url||'',videoType:'link',homework:r.homework_prompt||'',
   attachUrl:r.attachment_url||'',questions:qBy[r.id]||[],created:r.created_at?new Date(r.created_at).getTime():Date.now()}));
  DB.homework=(hw.data||[]).map(r=>({id:r.id,userId:r.student_id,studentName:nameBy[r.student_id]||'',lessonId:r.lesson_id,file:r.file_url||'',
   score:r.score??'',comment:r.comment||'',status:r.graded?'graded':'pending',starAwarded:!!r.graded,date:r.created_at?new Date(r.created_at).getTime():Date.now()}));
@@ -862,7 +850,7 @@ async function syncKeyNow(k){if(!sb||!sbReady)return;const cur=clone(DB[k]);cons
     if(l.videoType==='file'&&!video&&typeof idbGet==='function'){const blob=await idbGet(l.id);
      if(blob)video=await uploadFile(new File([blob],'lesson-video.mp4',{type:blob.type||'video/mp4'}),'videos')}
     const r=await sb.from('lessons').upsert({id:l.id,playlist_id:isUUID(l.playlistId)?l.playlistId:null,title:l.title,description:l.desc||'',
-     grade:l.grade,sort_order:l.order||0,cover_url:cover,video_url:video,is_free_preview:!!l.free,
+     grade:l.grade,sort_order:l.order||0,cover_url:cover,video_url:video,is_free_preview:false,
      homework_prompt:l.homework||'',attachment_url:attach});if(r.error)throw r.error;
     const live=DB.lessons.find(x=>x.id===l.id);if(live){if(cover)live.cover=cover;if(attach)live.attachUrl=attach;if(video){live.videoUrl=video;live.videoType='link'}}
     const del=await sb.from('lesson_questions').delete().eq('lesson_id',l.id);if(del.error)throw del.error;
@@ -929,9 +917,9 @@ async function checkStatus(){const u=me();if(!u||!sb)return;
 
 /* init */
 $('rGrade').innerHTML=GRADES.map(g=>'<option>'+g+'</option>').join('');
-applySettings();navState();go('home');if(typeof renderFree==='function')renderFree();
+applySettings();navState();go('home');
 (async()=>{try{await sbFetchAll()}catch(e){sbFail(e)}
- applySettings();navState();if(typeof renderFree==='function')renderFree();
+ applySettings();navState();
  const u=me();
  if(u&&u.deviceId&&u.deviceId!==deviceId()){localStorage.removeItem(P+'session');toast('🔒 '+DEVICE_MSG);go('home')}
  else if(u)enterFlow();else go('home');

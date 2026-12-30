@@ -266,12 +266,12 @@ function renderLessonsAdmin(box){const ls=lessons().slice().sort((a,b)=>(a.order
  '<div id="lsFileBox" style="display:none"><label>ملف الفيديو</label><input class="inp" type="file" id="lsFile" accept="video/*" onchange="videoFile=this.files[0]"><p class="small">يُحفظ ملف الفيديو على هذا الجهاز ويعمل منه مباشرة.</p></div>'+
  '<label>رابط مرفق (PDF أو ملخص) — اختياري</label><input class="inp" id="lsAttachUrl" dir="ltr" value="'+esc(ed?ed.attachUrl||'':'')+'">'+
  '<label>أو رفع مرفق PDF من الجهاز — اختياري</label><input class="inp" type="file" id="lsAttach" accept=".pdf,image/*" onchange="onAttach(this)">'+
- '<label style="display:flex;gap:10px;align-items:center;background:var(--soft);padding:14px;border-radius:14px"><input type="checkbox" id="lsFree" '+(ed&&ed.free?'checked':'')+' style="width:22px;height:22px"> 🎁 درس مجاني تجريبي يظهر قبل الاشتراك</label><label>واجب الدرس (اختياري)</label><textarea class="inp" id="lsHomework" rows="2" placeholder="مثال: أعرب الجملة التالية وارفع صورة إجابتك">'+esc(ed?ed.homework||'':'')+'</textarea><h3 class="mt">📝 أسئلة بعد الدرس</h3><p class="small">تظهر للطالب تلقائيًا بعد إكمال الفيديو، وكل إجابة صحيحة بنجمة ⭐، ولا يفتح الدرس التالي إلا بعد الإجابة الصحيحة. اتركها فارغة إن لم ترد سؤالًا.</p><div id="lsQuestions"></div>'+'<button type="button" class="btn btn-light" onclick="addLessonQ()">➕ إضافة سؤال للدرس</button>'+'<div class="row mt"><button class="btn btn-teal" onclick="saveLesson()">'+(ed?'حفظ التعديلات':'نشر الدرس')+'</button>'+
+ '<label>واجب الدرس (اختياري)</label><textarea class="inp" id="lsHomework" rows="2" placeholder="مثال: أعرب الجملة التالية وارفع صورة إجابتك">'+esc(ed?ed.homework||'':'')+'</textarea><h3 class="mt">📝 أسئلة بعد الدرس</h3><p class="small">تظهر للطالب تلقائيًا بعد إكمال الفيديو، وكل إجابة صحيحة بنجمة ⭐، ولا يفتح الدرس التالي إلا بعد الإجابة الصحيحة. اتركها فارغة إن لم ترد سؤالًا.</p><div id="lsQuestions"></div>'+'<button type="button" class="btn btn-light" onclick="addLessonQ()">➕ إضافة سؤال للدرس</button>'+'<div class="row mt"><button class="btn btn-teal" onclick="saveLesson()">'+(ed?'حفظ التعديلات':'نشر الدرس')+'</button>'+
  (ed?'<button class="btn btn-light" onclick="editLessonId=null;coverData=\'\';renderAdmin()">إلغاء التعديل</button>':'')+'</div></div>'+
  '<h3 class="mt">الدروس المنشورة ('+ls.length+')</h3>'+
  (ls.length?ls.map(l=>{const pl=playlists().find(p=>p.id===l.playlistId);
   return '<div class="card mt"><div class="row">'+(l.cover?'<img class="thumb" src="'+l.cover+'">':'<span style="font-size:2rem">🎬</span>')+
-  '<div class="grow"><b>'+esc(l.title)+'</b><div class="small">'+esc(pl?pl.name:'')+' • ترتيب '+ (l.order||0) +' • '+(GRADES.includes(l.grade)?esc(l.grade):'<span class="badge b-pend">⚠️ يحتاج تحديد الصف</span>')+' • '+(l.videoType==='file'?'ملف فيديو':'رابط')+((l.questions&&l.questions.length)?' • 📝 '+l.questions.length+' سؤال بعد الدرس':'')+(l.free?' • 🎁 مجاني تجريبي':'')+(l.homework?' • 📚 واجب':'')+'</div><div class="small">'+esc(l.desc||'')+'</div></div>'+
+  '<div class="grow"><b>'+esc(l.title)+'</b><div class="small">'+esc(pl?pl.name:'')+' • ترتيب '+ (l.order||0) +' • '+(GRADES.includes(l.grade)?esc(l.grade):'<span class="badge b-pend">⚠️ يحتاج تحديد الصف</span>')+' • '+(l.videoType==='file'?'ملف فيديو':'رابط')+((l.questions&&l.questions.length)?' • 📝 '+l.questions.length+' سؤال بعد الدرس':'')+(l.homework?' • 📚 واجب':'')+'</div><div class="small">'+esc(l.desc||'')+'</div></div>'+
   '<button class="btn btn-light btn-sm" onclick="editLesson(\''+l.id+'\')">تعديل</button><button class="btn btn-red btn-sm" onclick="delLesson(\''+l.id+'\')">حذف</button></div></div>'}).join('')
  :'<div class="card empty mt"><div class="ic">🎬</div>لا توجد دروس بعد، أضف أول درس من النموذج أعلاه</div>');
  lsTypeChange();initLessonQs(ed);gradeHint()}
@@ -308,7 +308,7 @@ async function saveLesson(){const title=$('lsTitle').value.trim();if(!title)retu
  if(type==='link'&&!$('lsUrl').value.trim())return toast('اكتب رابط الفيديو');
  if(type==='file'&&!videoFile&&l.videoType!=='file')return toast('اختر ملف الفيديو من جهازك');
  Object.assign(l,{title,desc:$('lsDesc').value.trim(),playlistId:plId,grade:$('lsGrade').value,
-  order:+$('lsOrder').value||1,free:$('lsFree')?$('lsFree').checked:false,homework:$('lsHomework')?$('lsHomework').value.trim():'',videoType:type,videoUrl:$('lsUrl').value.trim(),attachUrl:$('lsAttachUrl').value.trim(),created:l.created||Date.now(),questions:lessonQs.filter(q=>q.q.trim()&&q.options.every(o=>o.trim())).map(q=>({q:q.q.trim(),options:q.options.map(o=>o.trim()),correct:q.correct}))});
+  order:+$('lsOrder').value||1,homework:$('lsHomework')?$('lsHomework').value.trim():'',videoType:type,videoUrl:$('lsUrl').value.trim(),attachUrl:$('lsAttachUrl').value.trim(),created:l.created||Date.now(),questions:lessonQs.filter(q=>q.q.trim()&&q.options.every(o=>o.trim())).map(q=>({q:q.q.trim(),options:q.options.map(o=>o.trim()),correct:q.correct}))});
  if(coverData)l.cover=coverData;
  if(attachData){l.attachFile=attachData;l.attachName=attachName}
  if(type==='file'&&videoFile)await idbPut(l.id,videoFile);
@@ -441,7 +441,7 @@ async function sbFetchAllInner(){
  DB.playlists=(pl.data||[]).map(r=>({id:r.id,name:r.title,desc:'',grade:r.grade,order:r.sort_order||0}));
  const qBy={};(lq.data||[]).forEach(q=>{qBy[q.lesson_id]=qBy[q.lesson_id]||[];qBy[q.lesson_id].push({id:q.id,q:q.question,options:q.options||[],correct:q.correct_index})});
  DB.lessons=(ls.data||[]).map(r=>({id:r.id,playlistId:r.playlist_id,title:r.title,desc:r.description||'',grade:r.grade,order:r.sort_order||0,
-  cover:r.cover_url||'',videoUrl:r.video_url||'',videoType:'link',free:!!r.is_free_preview,homework:r.homework_prompt||'',
+  cover:r.cover_url||'',videoUrl:r.video_url||'',videoType:'link',homework:r.homework_prompt||'',
   attachUrl:r.attachment_url||'',questions:qBy[r.id]||[],created:r.created_at?new Date(r.created_at).getTime():Date.now()}));
  DB.homework=(hw.data||[]).map(r=>({id:r.id,userId:r.student_id,studentName:nameBy[r.student_id]||'',lessonId:r.lesson_id,file:r.file_url||'',
   score:r.score??'',comment:r.comment||'',status:r.graded?'graded':'pending',starAwarded:!!r.graded,date:r.created_at?new Date(r.created_at).getTime():Date.now()}));
@@ -499,7 +499,7 @@ async function syncKeyNow(k){if(!sb||!sbReady)return;const cur=clone(DB[k]);cons
     if(l.videoType==='file'&&!video&&typeof idbGet==='function'){const blob=await idbGet(l.id);
      if(blob)video=await uploadFile(new File([blob],'lesson-video.mp4',{type:blob.type||'video/mp4'}),'videos')}
     const r=await sb.from('lessons').upsert({id:l.id,playlist_id:isUUID(l.playlistId)?l.playlistId:null,title:l.title,description:l.desc||'',
-     grade:l.grade,sort_order:l.order||0,cover_url:cover,video_url:video,is_free_preview:!!l.free,
+     grade:l.grade,sort_order:l.order||0,cover_url:cover,video_url:video,is_free_preview:false,
      homework_prompt:l.homework||'',attachment_url:attach});if(r.error)throw r.error;
     const live=DB.lessons.find(x=>x.id===l.id);if(live){if(cover)live.cover=cover;if(attach)live.attachUrl=attach;if(video){live.videoUrl=video;live.videoType='link'}}
     const del=await sb.from('lesson_questions').delete().eq('lesson_id',l.id);if(del.error)throw del.error;
