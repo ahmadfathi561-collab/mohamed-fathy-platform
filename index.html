@@ -92,6 +92,13 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 .motivate:before{content:"✦";position:absolute;left:18px;top:-28px;font-size:7rem;opacity:.15}
 .lesson.locked{opacity:.78}.lesson.locked .cov img{filter:grayscale(.7) brightness(.65)}
 .lockov{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:2.8rem;text-shadow:0 4px 18px #000}
+.player-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:12px;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.player-controls .pc-group{display:flex;flex-direction:column;gap:6px;flex:1;min-width:140px}
+.player-controls label{margin:0;font-size:.88rem}
+.player-controls select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font-weight:900;cursor:pointer}
+.player-controls select:focus{outline:2px solid var(--teal2)}
+.player-controls .pc-note{flex-basis:100%;font-size:.8rem;color:var(--muted);line-height:1.7}
+@media(max-width:640px){.player-controls .pc-group{min-width:calc(50% - 5px)}}
 .vprog{margin-top:14px;background:var(--soft);border-radius:16px;padding:14px}
 .vbar{height:16px;background:#d7e5e1;border-radius:999px;overflow:hidden}.vbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal2),var(--gold));transition:width .4s}
 .optbtn{display:block;width:100%;text-align:right;margin:9px 0;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:inherit;font-weight:900;cursor:pointer}
@@ -374,7 +381,7 @@ function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('mf_platfor
 async function idbPut(k,blob){const db=await idb();return new Promise((res,rej)=>{const t=db.transaction('videos','readwrite');t.objectStore('videos').put(blob,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
 async function idbGet(k){const db=await idb();return new Promise(res=>{const q=db.transaction('videos').objectStore('videos').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}
 async function idbDel(k){try{const db=await idb();db.transaction('videos','readwrite').objectStore('videos').delete(k)}catch(e){}}
-function ytEmbed(url){const m=String(url).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);return m?'https://www.youtube.com/embed/'+m[1]:null}
+function ytEmbed(url){const m=String(url).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);return m?'https://www.youtube.com/embed/'+m[1]+'?modestbranding=1&rel=0&iv_load_policy=3&playsinline=1':null}
 /* ---------- Student platform ---------- */
 let platFilter='all',platSearch='',platSection='home';
 const sortedLessons=()=>lessons().slice().sort((a,b)=>((a.order||0)-(b.order||0))||((a.created||0)-(b.created||0)));
@@ -516,6 +523,37 @@ function answerLessonQ(id,choice,btn){const l=lessons().find(x=>x.id===id);const
     renderPlatform()}},1600);
  }else{btn.classList.add('wrong');btn.disabled=true;
   $('qFeedback').innerHTML='<div class="cheer" style="color:#c0392b">💪 ليست الإجابة الصحيحة، ركّز وحاول مرة أخرى يا بطل!</div>'}}
+
+/* ---- Platform player controls: quality + speed ----
+   NOTE (honest limit): setPlaybackQuality is a suggestion to YouTube.
+   YouTube deprecated forced quality selection, so it may ignore the
+   requested quality and choose based on connection/device instead.
+   Speed via setPlaybackRate is supported. */
+let playerQuality='auto',playerSpeed=1;
+try{playerQuality=localStorage.getItem('mf_player_quality')||'auto';
+ playerSpeed=parseFloat(localStorage.getItem('mf_player_speed')||'1')||1}catch(e){}
+const YT_QUALITY={auto:'default','1080':'hd1080','720':'hd720','480':'large','360':'medium'};
+function playerControlsHTML(isYT){
+ const qOpts=[['auto','تلقائي'],['1080','1080p'],['720','720p'],['480','480p'],['360','360p']];
+ const sOpts=[[0.75,'0.75×'],[1,'1× (عادية)'],[1.25,'1.25×'],[1.5,'1.5×']];
+ return '<div class="player-controls" aria-label="إعدادات تشغيل الفيديو">'+
+ (isYT?'<div class="pc-group"><label for="qualitySel">🎞️ جودة الفيديو</label><select id="qualitySel" onchange="setPlayerQuality(this.value)">'+
+  qOpts.map(o=>'<option value="'+o[0]+'"'+(playerQuality===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>':'')+
+ '<div class="pc-group"><label for="speedSel">⏩ سرعة التشغيل</label><select id="speedSel" onchange="setPlayerSpeed(this.value)">'+
+  sOpts.map(o=>'<option value="'+o[0]+'"'+(playerSpeed===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>'+
+ (isYT?'<div class="pc-note">اختيار الجودة طلب يُرسل لمشغل الفيديو، وقد يعدّله المشغل تلقائيًا حسب سرعة الإنترنت وجهازك.</div>':'')+
+ '</div>'}
+function applyPlayerSettings(){
+ try{if(ytPlayer&&ytPlayer.setPlaybackQuality)ytPlayer.setPlaybackQuality(YT_QUALITY[playerQuality]||'default')}catch(e){}
+ try{if(ytPlayer&&ytPlayer.setPlaybackRate)ytPlayer.setPlaybackRate(playerSpeed)}catch(e){}
+ const v=$('lessonVideo');if(v)v.playbackRate=playerSpeed}
+function setPlayerQuality(val){playerQuality=YT_QUALITY[val]?val:'auto';
+ try{localStorage.setItem('mf_player_quality',playerQuality)}catch(e){}
+ applyPlayerSettings();
+ toast(playerQuality==='auto'?'🎞️ الجودة: تلقائي':'🎞️ تم طلب جودة '+playerQuality+'p')}
+function setPlayerSpeed(val){const r=parseFloat(val);playerSpeed=[0.75,1,1.25,1.5].includes(r)?r:1;
+ try{localStorage.setItem('mf_player_speed',String(playerSpeed))}catch(e){}
+ applyPlayerSettings();toast('⏩ سرعة التشغيل: '+playerSpeed+'×')}
 function loadYT(cb){if(window.YT&&YT.Player)return cb();
  const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{if(prev)prev();cb()};
  if(!document.getElementById('ytApi')){const sc=document.createElement('script');sc.id='ytApi';sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}}
@@ -525,16 +563,16 @@ async function watch(id){const u=me();const l=lessons().find(x=>x.id===id);if(!l
  stopPlayer();curLesson=l;
  updateMe(x=>{x.lastLesson=id});
  const pr=progOf(u,id);
- let player='';
+ let player='',isYT=false,hasVideo=false;
  if(l.videoType==='file'){const blob=await idbGet(id);
-   player=blob?'<video id="lessonVideo" controls playsinline src="'+URL.createObjectURL(blob)+'"></video>':'<div style="color:#fff;display:grid;place-items:center;height:100%;padding:20px;text-align:center">ملف الفيديو غير متاح على هذا الجهاز</div>'}
+   hasVideo=!!blob;player=blob?'<video id="lessonVideo" controls playsinline src="'+URL.createObjectURL(blob)+'"></video>':'<div style="color:#fff;display:grid;place-items:center;height:100%;padding:20px;text-align:center">ملف الفيديو غير متاح على هذا الجهاز</div>'}
  else{const em=ytEmbed(l.videoUrl);
-   if(em){const vid=em.split('/embed/')[1];player='<div id="ytBox" data-vid="'+vid+'" style="width:100%;height:100%"></div>'}
-   else if(/\.(mp4|webm|mov)(\?|$)/i.test(l.videoUrl||''))player='<video id="lessonVideo" controls playsinline src="'+esc(l.videoUrl)+'"></video>';
+   if(em){isYT=true;hasVideo=true;const vid=(em.match(/\/embed\/([\w-]+)/)||[])[1];player='<div id="ytBox" data-vid="'+vid+'" style="width:100%;height:100%"></div>'}
+   else if(/\.(mp4|webm|mov)(\?|$)/i.test(l.videoUrl||'')){hasVideo=true;player='<video id="lessonVideo" controls playsinline src="'+esc(l.videoUrl)+'"></video>'}
    else player='<div style="color:#fff;display:grid;place-items:center;height:100%;padding:20px;text-align:center"><div><a class="btn btn-gold" target="_blank" href="'+esc(l.videoUrl)+'">فتح رابط الدرس ▶️</a><p>بعد مشاهدة الدرس كاملًا اضغط زر الإكمال بالأسفل</p><button class="btn btn-teal" onclick="manualComplete(\''+id+'\')">✓ أنهيت مشاهدة الدرس كاملًا</button></div></div>'}
  const qs=load('questions',[]).filter(q=>q.lessonId===id);
  $('modalBox').innerHTML='<h2 style="margin:0 40px 6px 0">'+esc(l.title)+' <span class="starbadge">⭐ '+(u.stars||0)+'</span></h2><p class="sub">'+esc(l.desc||'')+'</p>'+
- '<div class="vid">'+player+watermarkHTML(u.name+' • '+u.phone)+'</div>'+
+ '<div class="vid">'+player+watermarkHTML(u.name+' • '+u.phone)+'</div>'+(hasVideo?playerControlsHTML(isYT):'')+
  '<div class="vprog"><div class="vbar"><i id="vBarFill"></i></div><div id="vProgTxt" class="small mt">جارٍ تحميل الفيديو...</div>'+
  '<div class="small">⏩ لا يمكن التقديم قبل المشاهدة، والدرس يكتمل عند مشاهدة 95% منه.</div></div>'+
  '<div id="lessonQBox" class="mt"></div>'+homeworkHTML(l,u)+
@@ -548,7 +586,7 @@ async function watch(id){const u=me();const l=lessons().find(x=>x.id===id);if(!l
  paintProgress(pr.max||0,pr.dur||0);startWatermark();
  if(videoDone(u,l))onVideoComplete(l);
  const v=$('lessonVideo');
- if(v){let maxW=pr.max||0;
+ if(v){v.playbackRate=playerSpeed;let maxW=pr.max||0;
   v.addEventListener('loadedmetadata',()=>{if(maxW>2&&maxW<v.duration-3)v.currentTime=maxW;paintProgress(maxW,v.duration)});
   const tick=()=>{if(!v.duration)return;
    if(v.currentTime>maxW+1.6){v.currentTime=maxW;toast('⏩ شاهد الدرس بالترتيب، لا يمكن التقديم قبل المشاهدة')}
@@ -563,8 +601,8 @@ async function watch(id){const u=me();const l=lessons().find(x=>x.id===id);if(!l
  const ytBox=$('ytBox');
  if(ytBox){let maxW=pr.max||0;
   loadYT(()=>{if(!$('ytBox'))return;
-   ytPlayer=new YT.Player('ytBox',{videoId:ytBox.dataset.vid,playerVars:{rel:0,playsinline:1},
-    events:{onReady:e=>{if(maxW>2)e.target.seekTo(maxW,true);
+   ytPlayer=new YT.Player('ytBox',{videoId:ytBox.dataset.vid,playerVars:{modestbranding:1,rel:0,iv_load_policy:3,playsinline:1},
+    events:{onReady:e=>{applyPlayerSettings();if(maxW>2)e.target.seekTo(maxW,true);
       progTimer=setInterval(()=>{if(!ytPlayer||!ytPlayer.getDuration)return;
        const dur=ytPlayer.getDuration(),cur=ytPlayer.getCurrentTime();if(!dur)return;
        if(cur>maxW+2.2){ytPlayer.seekTo(maxW,true);toast('⏩ شاهد الدرس بالترتيب، لا يمكن التقديم قبل المشاهدة')}
