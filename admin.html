@@ -85,9 +85,108 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 .logout-modal.on{display:flex}.logout-box{background:var(--card);border-radius:22px;width:min(420px,100%);padding:28px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .logout-box .ic{font-size:2.6rem}.logout-box h2{margin:10px 0 6px;font-size:1.35rem}.logout-box p{color:var(--muted);margin:0 0 20px}
 .logout-actions{display:flex;gap:12px}.logout-actions .btn{flex:1}.btn-confirm-logout{background:#c0392b!important;color:#fff!important;border:1.5px solid #c0392b!important;font-weight:900}
-</style><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
+</style><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style id="premium-redesign">
+/* ===== Premium redesign 2026-12-31 (appearance only) ===== */
+:root{--teal:#075264;--teal2:#0e7c86;--navy:#04323f;--gold:#e0aa3e;--gold2:#f6cf6b;--line:#cfe0dc;--soft:#e7f2ef;--shadow:0 16px 38px rgba(4,50,63,.13)}
+body{background:linear-gradient(180deg,#eef6f4,#f7faf9 320px);font-weight:700}
+body.dark{background:linear-gradient(180deg,#061d26,#08191f 340px)}
+.wrap{width:min(1240px,calc(100% - 32px))}
+.top{background:linear-gradient(90deg,#032b37,#075264 55%,#04323f);border-bottom:3px solid var(--gold);box-shadow:0 10px 34px rgba(3,43,55,.35)}
+.topin{padding:10px 0;gap:12px}
+.logo{font-size:1.28rem;letter-spacing:.2px}.logo b{color:#fff}
+.mark{width:54px;height:54px;border-radius:16px;background:transparent;color:var(--gold2);font-size:2.15rem;box-shadow:none}
+.headsearch{flex:1;max-width:430px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1.5px solid rgba(246,207,107,.45);border-radius:999px;padding:8px 16px}
+.headsearch input{flex:1;background:transparent;border:0;outline:0;color:#fff;font-weight:800;min-width:0}
+.headsearch input::placeholder{color:#bcd8d4}
+.bellbtn{position:relative;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:1.15rem;cursor:pointer}
+.bellbtn:after{content:"";position:absolute;top:7px;inset-inline-end:9px;width:9px;height:9px;border-radius:50%;background:#e74c3c;border:2px solid #04323f}
+.btn{border-radius:14px;box-shadow:0 8px 20px rgba(4,50,63,.16)}
+.btn-gold{background:linear-gradient(135deg,#f8d878,#e0aa3e);color:#17313a}
+.btn-logout{background:linear-gradient(135deg,#d63a2a,#b92c1e)!important;color:#fff!important;border:0!important}
+.hero{background:radial-gradient(760px 380px at 88% -10%,rgba(246,207,107,.4),transparent 60%),radial-gradient(700px 500px at 4% 115%,rgba(14,124,134,.7),transparent 60%),linear-gradient(155deg,#0a6478,#04323f 68%)}
+.hero:before{content:"📖";font-size:15rem;opacity:.13;bottom:-70px}
+.heroin{padding:46px 0 52px}
+.hero-card{background:rgba(255,255,255,.12);border:1.5px solid rgba(246,207,107,.55);border-radius:28px;box-shadow:var(--shadow);backdrop-filter:blur(6px)}
+.card,.panel,.lesson,.stat{border-radius:20px;box-shadow:var(--shadow);border-color:var(--line)}
+.feat .ic{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#e7f2ef,#cfe6e0);font-size:1.8rem}
+body.dark .feat .ic{background:#12303a}
+.platnav{background:linear-gradient(90deg,#04323f,#075264);border:0;border-radius:18px;padding:8px;gap:6px;top:82px;box-shadow:var(--shadow)}
+.platnav button{background:rgba(255,255,255,.09);color:#e6f3f1;border-radius:12px;padding:11px 6px;min-width:96px}
+.platnav button:hover{background:rgba(246,207,107,.25)}
+.platnav button.on{background:linear-gradient(135deg,#f8d878,#e0aa3e);color:#17313a}
+.platnav button:last-child{background:linear-gradient(135deg,#f8d878,#e0aa3e);color:#17313a}
+.refhero{position:relative;overflow:hidden;border-radius:26px;padding:34px 30px;text-align:center;color:#07333f;background:linear-gradient(120deg,#dff0ec,#f4faf7 45%,#e2efe9);border:1.5px solid #bcd8d2;box-shadow:var(--shadow);margin:18px 0}
+.refhero:before{content:"🎓📚";position:absolute;inset-inline-start:22px;bottom:8px;font-size:4.6rem;opacity:.9}
+.refhero:after{content:"🖋️📖";position:absolute;inset-inline-end:22px;bottom:8px;font-size:4.2rem;opacity:.9}
+.refhero h1{font-size:clamp(1.7rem,4vw,2.7rem);margin:0 0 6px;color:#04323f}
+.refhero p{font-size:clamp(1.05rem,2.4vw,1.5rem);font-weight:900;color:#075264;margin:0 0 14px}
+.refhero .pill{display:inline-block;background:linear-gradient(135deg,#f8d878,#e0aa3e);color:#17313a;font-weight:900;border-radius:999px;padding:8px 26px;box-shadow:0 8px 20px rgba(224,170,62,.4)}
+body.dark .refhero{background:linear-gradient(120deg,#0a2e3a,#123f4d 50%,#0a2e3a);border-color:#1d4b59}
+body.dark .refhero h1{color:#fff}body.dark .refhero p{color:#bfe6e2}
+.motivate{background:linear-gradient(120deg,#dff0ec,#f4faf7 50%,#e8f3ee);color:#07333f;border:1.5px solid #bcd8d2;border-radius:26px;box-shadow:var(--shadow)}
+.motivate:before{content:"🎓";opacity:.16}
+body.dark .motivate{background:linear-gradient(120deg,#0a2e3a,#123f4d);color:#eef7f5;border-color:#1d4b59}
+.stats{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.stat{text-align:center;padding:20px 14px;background:linear-gradient(180deg,var(--card),var(--soft))}
+.stat b{font-size:2rem;color:#075264}
+body.dark .stat b{color:var(--gold2)}
+.welcomecard{display:flex;align-items:center;gap:14px;text-align:right}
+.welcomecard .avatar{width:72px;height:72px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:2.2rem;background:linear-gradient(145deg,#ffe9ad,#f6cf6b);border:3px solid var(--gold)}
+.welcomecard b{font-size:1.15rem;color:inherit}
+.subbadge{display:inline-block;background:#dcf5e5;color:#14713c;border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:900}
+.secbox{background:linear-gradient(160deg,#075264,#04323f);border-radius:24px;padding:22px;color:#fff;box-shadow:var(--shadow)}
+.secbox h2{margin:0 0 16px;text-align:center;color:#fff}
+.secgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.secgrid button{border:1.5px solid rgba(246,207,107,.4);background:rgba(255,255,255,.08);color:#fff;border-radius:18px;padding:18px 8px;font-weight:900;cursor:pointer;font-size:1rem}
+.secgrid button:hover{background:rgba(246,207,107,.25);transform:translateY(-2px)}
+.secgrid .ic{display:block;font-size:1.9rem;margin-bottom:6px}
+.plcard{display:flex;align-items:center;gap:16px}
+.plcard .ic{font-size:2.6rem;width:74px;height:74px;flex:0 0 auto;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,#e7f2ef,#cfe6e0)}
+body.dark .plcard .ic{background:#12303a}
+.bar{height:13px}.bar i{background:linear-gradient(90deg,#1da362,#37c978)}
+.lesson{transition:.2s}.lesson:hover{transform:translateY(-4px)}
+.lesson .cov{height:160px;background:linear-gradient(145deg,#0a6478,#04323f)}
+.chip.on{background:linear-gradient(135deg,#f8d878,#e0aa3e);color:#17313a;border-color:var(--gold)}
+.paybox{border-radius:24px;background:linear-gradient(180deg,rgba(246,207,107,.2),transparent)}
+.panel{border-top:5px solid var(--gold)}
+.mbox{border-radius:26px;border-top:5px solid var(--gold)}
+.vid{border-radius:20px;border:3px solid #04323f}
+.optbtn{border-radius:16px;padding:15px 18px}
+.qbox{border-radius:20px;border:1.5px solid var(--line)}
+footer{background:linear-gradient(90deg,#032b37,#075264,#04323f);border-top:3px solid var(--gold)}
+/* admin */
+.dash{grid-template-columns:300px 1fr}
+.side{background:linear-gradient(170deg,#075264,#04323f);border-radius:24px;box-shadow:var(--shadow);top:92px}
+.side>div:first-child{text-align:center;font-size:1.15rem}
+#sideBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#sideBtns button{background:rgba(255,255,255,.94);color:#07333f;text-align:center;padding:18px 6px;border-radius:18px;margin:0;font-size:.92rem;line-height:1.5;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+#sideBtns button.on,#sideBtns button:hover{background:linear-gradient(135deg,#f8d878,#e0aa3e);color:#17313a}
+.side .btn-logout{width:100%;margin-top:12px;padding:14px;border-radius:16px;font-weight:900;cursor:pointer;background:linear-gradient(135deg,#d63a2a,#b92c1e)!important;color:#fff!important;border:0!important}
+body.dark #sideBtns button{background:#12303a;color:#eef7f5}
+body.dark #sideBtns button.on{background:linear-gradient(135deg,#f8d878,#e0aa3e);color:#17313a}
+.bottomnav{display:none}
+@media(max-width:900px){.headsearch{display:none}.dash{grid-template-columns:1fr}.side{position:static}}
+@media(max-width:640px){
+ .topin{min-height:56px}.logo{font-size:1.02rem}.mark{width:40px;height:40px;font-size:1.6rem}
+ .bellbtn{display:none}
+ .logo{font-size:.95rem}
+ .installbar{background:linear-gradient(90deg,#f8d878,#e0aa3e)}
+ .platnav{top:56px;border-radius:0;margin-inline:-10px}
+ .refhero{padding:24px 14px}.refhero:before,.refhero:after{font-size:2.4rem;opacity:.55}
+ .stats{grid-template-columns:1fr 1fr}.welcomecard{grid-column:1/-1}
+ .secgrid{grid-template-columns:repeat(3,1fr)}.secgrid button{padding:13px 4px;font-size:.86rem}
+ body{padding-bottom:76px}
+ .bottomnav{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:90;background:linear-gradient(90deg,#032b37,#075264);border-top:3px solid var(--gold);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bottomnav button{flex:1;border:0;background:transparent;color:#d8ecea;font-weight:900;font-size:.74rem;cursor:pointer;padding:4px 2px;border-radius:12px}
+ .bottomnav button .ic{display:block;font-size:1.25rem}
+ .bottomnav button.logout{background:linear-gradient(135deg,#d63a2a,#b92c1e);color:#fff}
+}
+</style>
+</head><body>
 <header class="top"><div class="wrap topin">
-<a class="logo" href="#" onclick="go('admin');return false"><span class="mark">ع</span><span>لوحة تحكم <b>محمد فتحي</b></span></a>
+<a class="logo" href="#" onclick="go('admin');return false"><span class="mark">📖</span><span>لوحة تحكم <b>محمد فتحي</b></span></a>
+<button class="bellbtn" onclick="toast('🔔 طلبات دفع معلّقة: '+requests().filter(r=>r.status==='pending').length)" title="الإشعارات" aria-label="الإشعارات">🔔</button>
 <nav class="nav">
 <button class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleDark()" title="الوضع النهاري — اضغط للتبديل إلى الوضع الليلي" aria-label="التبديل بين الوضع النهاري والليلي">☀️</button>
 <a class="btn btn-ghost btn-sm" href="index.html">منصة الطالب</a>
@@ -108,7 +207,7 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 </div></div></main>
 
 <main id="view-admin" class="view"><div class="wrap"><div class="dash">
-<aside class="side"><div style="font-weight:900;padding:6px 10px 14px">لوحة تحكم الأستاذ</div><div id="sideBtns"></div>
+<aside class="side"><div style="font-weight:900;padding:6px 10px 14px">👤 لوحة تحكم الأدمن</div><div id="sideBtns"></div>
 <button class="btn-logout" onclick="adminLogout()" title="تسجيل الخروج" aria-label="تسجيل الخروج">🚪 تسجيل الخروج</button></aside>
 <div id="adminBox"></div></div></div></main>
 

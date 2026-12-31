@@ -191,26 +191,123 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 }
 @media print{body>*{display:none!important}.modal{display:block!important;position:static;background:#fff;padding:0}.mbox{box-shadow:none;width:100%}.mbox .x,.no-print{display:none!important}}
 </style>
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style id="premium-redesign">
+/* ===== Premium redesign 2026-12-31 (appearance only) ===== */
+:root{--teal:#075264;--teal2:#0e7c86;--navy:#04323f;--gold:#e0aa3e;--gold2:#f6cf6b;--line:#cfe0dc;--soft:#e7f2ef;--shadow:0 16px 38px rgba(4,50,63,.13)}
+body{background:linear-gradient(180deg,#eef6f4,#f7faf9 320px);font-weight:700}
+body.dark{background:linear-gradient(180deg,#061d26,#08191f 340px)}
+.wrap{width:min(1240px,calc(100% - 32px))}
+.top{background:linear-gradient(90deg,#032b37,#075264 55%,#04323f);border-bottom:3px solid var(--gold);box-shadow:0 10px 34px rgba(3,43,55,.35)}
+.topin{padding:10px 0;gap:12px}
+.logo{font-size:1.28rem;letter-spacing:.2px}.logo b{color:#fff}
+.mark{width:54px;height:54px;border-radius:16px;background:transparent;color:var(--gold2);font-size:2.15rem;box-shadow:none}
+.headsearch{flex:1;max-width:430px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1.5px solid rgba(246,207,107,.45);border-radius:999px;padding:8px 16px}
+.headsearch input{flex:1;background:transparent;border:0;outline:0;color:#fff;font-weight:800;min-width:0}
+.headsearch input::placeholder{color:#bcd8d4}
+.bellbtn{position:relative;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:1.15rem;cursor:pointer}
+.bellbtn:after{content:"";position:absolute;top:7px;inset-inline-end:9px;width:9px;height:9px;border-radius:50%;background:#e74c3c;border:2px solid #04323f}
+.btn{border-radius:14px;box-shadow:0 8px 20px rgba(4,50,63,.16)}
+.btn-gold{background:linear-gradient(135deg,#f8d878,#e0aa3e);color:#17313a}
+.btn-logout{background:linear-gradient(135deg,#d63a2a,#b92c1e)!important;color:#fff!important;border:0!important}
+.hero{background:radial-gradient(760px 380px at 88% -10%,rgba(246,207,107,.4),transparent 60%),radial-gradient(700px 500px at 4% 115%,rgba(14,124,134,.7),transparent 60%),linear-gradient(155deg,#0a6478,#04323f 68%)}
+.hero:before{content:"📖";font-size:15rem;opacity:.13;bottom:-70px}
+.heroin{padding:46px 0 52px}
+.hero-card{background:rgba(255,255,255,.12);border:1.5px solid rgba(246,207,107,.55);border-radius:28px;box-shadow:var(--shadow);backdrop-filter:blur(6px)}
+.card,.panel,.lesson,.stat{border-radius:20px;box-shadow:var(--shadow);border-color:var(--line)}
+.feat .ic{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#e7f2ef,#cfe6e0);font-size:1.8rem}
+body.dark .feat .ic{background:#12303a}
+.platnav{background:linear-gradient(90deg,#04323f,#075264);border:0;border-radius:18px;padding:8px;gap:6px;top:82px;box-shadow:var(--shadow)}
+.platnav button{background:rgba(255,255,255,.09);color:#e6f3f1;border-radius:12px;padding:11px 6px;min-width:96px}
+.platnav button:hover{background:rgba(246,207,107,.25)}
+.platnav button.on{background:linear-gradient(135deg,#f8d878,#e0aa3e);color:#17313a}
+.refhero{position:relative;overflow:hidden;border-radius:26px;padding:34px 30px;text-align:center;color:#07333f;background:linear-gradient(120deg,#dff0ec,#f4faf7 45%,#e2efe9);border:1.5px solid #bcd8d2;box-shadow:var(--shadow);margin:18px 0}
+.refhero:before{content:"🎓📚";position:absolute;inset-inline-start:22px;bottom:8px;font-size:4.6rem;opacity:.9}
+.refhero:after{content:"🖋️📖";position:absolute;inset-inline-end:22px;bottom:8px;font-size:4.2rem;opacity:.9}
+.refhero h1{font-size:clamp(1.7rem,4vw,2.7rem);margin:0 0 6px;color:#04323f}
+.refhero p{font-size:clamp(1.05rem,2.4vw,1.5rem);font-weight:900;color:#075264;margin:0 0 14px}
+.refhero .pill{display:inline-block;background:linear-gradient(135deg,#f8d878,#e0aa3e);color:#17313a;font-weight:900;border-radius:999px;padding:8px 26px;box-shadow:0 8px 20px rgba(224,170,62,.4)}
+body.dark .refhero{background:linear-gradient(120deg,#0a2e3a,#123f4d 50%,#0a2e3a);border-color:#1d4b59}
+body.dark .refhero h1{color:#fff}body.dark .refhero p{color:#bfe6e2}
+.motivate{background:linear-gradient(120deg,#dff0ec,#f4faf7 50%,#e8f3ee);color:#07333f;border:1.5px solid #bcd8d2;border-radius:26px;box-shadow:var(--shadow)}
+.motivate:before{content:"🎓";opacity:.16}
+body.dark .motivate{background:linear-gradient(120deg,#0a2e3a,#123f4d);color:#eef7f5;border-color:#1d4b59}
+.stats{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.stat{text-align:center;padding:20px 14px;background:linear-gradient(180deg,var(--card),var(--soft))}
+.stat b{font-size:2rem;color:#075264}
+body.dark .stat b{color:var(--gold2)}
+.welcomecard{display:flex;align-items:center;gap:14px;text-align:right}
+.welcomecard .avatar{width:72px;height:72px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:2.2rem;background:linear-gradient(145deg,#ffe9ad,#f6cf6b);border:3px solid var(--gold)}
+.welcomecard b{font-size:1.15rem;color:inherit}
+.subbadge{display:inline-block;background:#dcf5e5;color:#14713c;border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:900}
+.secbox{background:linear-gradient(160deg,#075264,#04323f);border-radius:24px;padding:22px;color:#fff;box-shadow:var(--shadow)}
+.secbox h2{margin:0 0 16px;text-align:center;color:#fff}
+.secgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.secgrid button{border:1.5px solid rgba(246,207,107,.4);background:rgba(255,255,255,.08);color:#fff;border-radius:18px;padding:18px 8px;font-weight:900;cursor:pointer;font-size:1rem}
+.secgrid button:hover{background:rgba(246,207,107,.25);transform:translateY(-2px)}
+.secgrid .ic{display:block;font-size:1.9rem;margin-bottom:6px}
+.plcard{display:flex;align-items:center;gap:16px}
+.plcard .ic{font-size:2.6rem;width:74px;height:74px;flex:0 0 auto;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,#e7f2ef,#cfe6e0)}
+body.dark .plcard .ic{background:#12303a}
+.bar{height:13px}.bar i{background:linear-gradient(90deg,#1da362,#37c978)}
+.lesson{transition:.2s}.lesson:hover{transform:translateY(-4px)}
+.lesson .cov{height:160px;background:linear-gradient(145deg,#0a6478,#04323f)}
+.chip.on{background:linear-gradient(135deg,#f8d878,#e0aa3e);color:#17313a;border-color:var(--gold)}
+.paybox{border-radius:24px;background:linear-gradient(180deg,rgba(246,207,107,.2),transparent)}
+.panel{border-top:5px solid var(--gold)}
+.mbox{border-radius:26px;border-top:5px solid var(--gold)}
+.vid{border-radius:20px;border:3px solid #04323f}
+.optbtn{border-radius:16px;padding:15px 18px}
+.qbox{border-radius:20px;border:1.5px solid var(--line)}
+footer{background:linear-gradient(90deg,#032b37,#075264,#04323f);border-top:3px solid var(--gold)}
+/* admin */
+.dash{grid-template-columns:300px 1fr}
+.side{background:linear-gradient(170deg,#075264,#04323f);border-radius:24px;box-shadow:var(--shadow);top:92px}
+.side>div:first-child{text-align:center;font-size:1.15rem}
+#sideBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#sideBtns button{background:rgba(255,255,255,.94);color:#07333f;text-align:center;padding:18px 6px;border-radius:18px;margin:0;font-size:.92rem;line-height:1.5;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+#sideBtns button.on,#sideBtns button:hover{background:linear-gradient(135deg,#f8d878,#e0aa3e);color:#17313a}
+.side .btn-logout{width:100%;margin-top:12px;padding:14px;border-radius:16px;font-weight:900;cursor:pointer;background:linear-gradient(135deg,#d63a2a,#b92c1e)!important;color:#fff!important;border:0!important}
+body.dark #sideBtns button{background:#12303a;color:#eef7f5}
+body.dark #sideBtns button.on{background:linear-gradient(135deg,#f8d878,#e0aa3e);color:#17313a}
+.bottomnav{display:none}
+@media(max-width:900px){.headsearch{display:none}.dash{grid-template-columns:1fr}.side{position:static}}
+@media(max-width:640px){
+ .topin{min-height:56px}.logo{font-size:1.02rem}.mark{width:40px;height:40px;font-size:1.6rem}
+ .bellbtn{display:none}
+ .logo{font-size:.95rem}
+ .installbar{background:linear-gradient(90deg,#f8d878,#e0aa3e)}
+ .platnav{top:56px;border-radius:0;margin-inline:-10px}
+ .refhero{padding:24px 14px}.refhero:before,.refhero:after{display:none}
+ .stats{grid-template-columns:1fr 1fr}.welcomecard{grid-column:1/-1}
+ .secgrid{grid-template-columns:repeat(3,1fr)}.secgrid button{padding:13px 4px;font-size:.86rem}
+ body{padding-bottom:76px}
+ .bottomnav{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:90;background:linear-gradient(90deg,#032b37,#075264);border-top:3px solid var(--gold);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bottomnav button{flex:1;border:0;background:transparent;color:#d8ecea;font-weight:900;font-size:.74rem;cursor:pointer;padding:4px 2px;border-radius:12px}
+ .bottomnav button .ic{display:block;font-size:1.25rem}
+ .bottomnav button.logout{background:linear-gradient(135deg,#d63a2a,#b92c1e);color:#fff}
+}
+</style>
+</head><body>
 <header class="top"><div class="wrap topin">
-<span class="logo" style="cursor:default"><span class="mark" id="brandMark">ع</span><span id="brandName">م / <b>محمد فتحي</b></span></span>
+<span class="logo" style="cursor:default"><span class="mark" id="brandMark">📖</span><span id="brandName">م / <b>محمد فتحي</b></span></span>
+<div class="headsearch"><span>🔍</span><input id="headSearch" placeholder="ابحث في الدروس..." onkeydown="if(event.key==='Enter')headSearchGo()"></div><button class="bellbtn" onclick="headBell()" title="الإشعارات" aria-label="الإشعارات">🔔</button>
 <nav class="nav">
-<button class="btn btn-ghost btn-sm" id="installBtn" onclick="installApp()">📱<span class="hide-m"> تثبيت المنصة</span></button><button class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleDark()" title="الوضع النهاري — اضغط للتبديل إلى الوضع الليلي" aria-label="التبديل بين الوضع النهاري والليلي">☀️</button>
+<button class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleDark()" title="الوضع النهاري — اضغط للتبديل إلى الوضع الليلي" aria-label="التبديل بين الوضع النهاري والليلي">☀️</button>
 <span id="navGuest"><button class="btn btn-ghost btn-sm" onclick="go('auth','login')">تسجيل الدخول</button>
 <button class="btn btn-gold btn-sm" onclick="go('auth','register')">اشترك الآن</button></span>
 <span id="navUser" style="display:none"><span class="starbadge" id="navStars" title="نجومك">⭐ 0</span> <button class="btn btn-gold btn-sm hide-m" onclick="enterFlow()">منصتي</button>
 <button class="btn btn-logout btn-sm" onclick="logout()" title="تسجيل الخروج" aria-label="تسجيل الخروج">🚪<span class="hide-m"> تسجيل الخروج</span></button></span>
 </nav></div></header>
-<div class="installbar" id="installBar"><button onclick="installApp()">📱 تثبيت المنصة على تليفونك</button><button class="x" aria-label="إغلاق" onclick="dismissInstallBar()">✕</button></div>
 
 <main id="view-home" class="view on">
 <div class="hero"><div class="wrap heroin">
 <div><span class="eyebrow" id="brandTag">مدرسة الخبيري • اللغة العربية الفصحى</span>
-<h1>أهلًا بك في منصة<br><span class="gold">م / محمد فتحي</span></h1>
-<p>دروس لغة عربية منظمة في قوائم تشغيل مرتبة: النحو، والقراءة والنصوص، والتعبير والإملاء — مع اختبارات قصيرة، ومتابعة لتقدمك، وإجابة عن أسئلتك داخل كل درس.</p>
+<h1>مرحبًا بك في منصة أستاذ <span class="gold">محمد فتحي</span></h1><p style="font-size:1.35rem;font-weight:900;color:var(--gold2)">معًا نحو التفوق في اللغة العربية</p>
+<p>اللغة العربية.. طريقك للنجاح 🌟 دروس منظمة في قوائم تشغيل مرتبة، مع اختبارات قصيرة ومتابعة لتقدمك وإجابة عن أسئلتك داخل كل درس.</p>
 <div class="row"><button class="btn btn-gold" onclick="go('auth','register')">ابدأ الاشتراك الآن 🚀</button>
-<button class="btn btn-ghost" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">كيف أشترك؟</button><button class="btn btn-ghost" onclick="installApp()">📱 تثبيت المنصة</button></div></div>
-<div class="hero-card"><div id="teacherPhotoBox"></div><div>اشتراك المنصة الشهري</div><div class="price"><span class="js-price">300</span> جنيه</div>
+<button class="btn btn-ghost" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">كيف أشترك؟</button></div></div>
+<div class="hero-card"><div id="teacherPhotoBox"></div><div>الاشتراك في المنصة</div><div class="price"><span class="js-price">300</span> جنيه شهريًا</div><div>مدة الاشتراك: 30 يومًا</div><div>الدفع عبر اتصالات كاش أو إنستاباي</div><div dir="ltr" style="font-weight:900;font-size:1.2rem">01122447271</div>
 <ul><li>✅ كل دروس وقوائم التشغيل</li><li>✅ اختبارات وقياس مستوى</li><li>✅ أسئلة داخل الدروس وردود الأستاذ</li><li>✅ متابعة تقدمك ولوحة الشرف</li></ul>
 <button class="btn btn-gold" style="width:100%" onclick="go('auth','register')">سجّل واشترك</button></div>
 </div></div>
@@ -249,11 +346,11 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 
 <main id="view-subscribe" class="view"><div class="wrap"><div class="panel wide">
 <h2>الاشتراك في المنصة</h2><p class="sub" id="subHello"></p>
-<div class="paybox"><div class="row"><div class="grow"><b>قيمة الاشتراك الشهري</b><div class="small">يُفعَّل الاشتراك لمدة 30 يومًا من تاريخ تأكيد الدفع.</div></div>
+<div class="paybox"><div class="row"><div class="grow"><b><span class="js-price">300</span> جنيه شهريًا</b><div class="small">مدة الاشتراك: 30 يومًا من تاريخ تأكيد الدفع.<br>الدفع عبر اتصالات كاش أو إنستاباي على الرقم <b dir="ltr">01122447271</b></div></div>
 <div style="font-size:2rem;font-weight:900;color:var(--teal)"><span class="js-price">300</span> جنيه</div></div>
 <div class="payrow"><span style="font-size:1.5rem">📱</span><div class="grow"><b>اتصالات كاش</b><div class="num js-etisalat">01122447271</div></div><button class="btn btn-light btn-sm" onclick="copyNum('etisalat')">نسخ الرقم</button></div>
 <div class="payrow"><span style="font-size:1.5rem">🏦</span><div class="grow"><b>انستاباي InstaPay</b><div class="num js-instapay">01122447271</div></div><button class="btn btn-light btn-sm" onclick="copyNum('instapay')">نسخ الرقم</button></div>
-<p class="small">حوّل المبلغ على أيٍّ من الرقمين، ثم ارفع صورة التحويل بالأسفل واضغط «تأكيد الدفع».</p></div>
+<p class="small">حوّل المبلغ، ثم ارفع صورة إثبات الدفع بالأسفل واضغط «تأكيد الدفع». سيبقى طلبك قيد المراجعة، ويتم التأكيد خلال 10 إلى 15 دقيقة.</p></div>
 <label>طريقة التحويل</label><select class="inp" id="payMethod"><option>اتصالات كاش</option><option>انستاباي</option></select>
 <label>صورة التحويل (لقطة الشاشة)</label>
 <div class="up" onclick="document.getElementById('shot').click()"><div style="font-size:2rem">🧾</div><b>اضغط لرفع صورة التحويل</b><div class="small">صورة من جهازك — مطلوبة لتأكيد الدفع</div><img id="shotPrev" style="display:none"></div>
@@ -277,6 +374,7 @@ footer{background:var(--navy);color:#cfe6e3;padding:34px 0;text-align:center;lin
 <div class="logout-modal" id="logoutModal" role="alertdialog" aria-modal="true" aria-labelledby="logoutTitle"><div class="logout-box"><div class="ic">🚪</div><h2 id="logoutTitle">تسجيل الخروج</h2><p>هل أنت متأكد من تسجيل الخروج من المنصة؟</p><div class="logout-actions"><button class="btn btn-confirm-logout" id="confirmLogoutBtn" onclick="confirmLogout()">تأكيد الخروج</button><button class="btn btn-light" onclick="cancelLogout()">إلغاء</button></div></div></div>
 <div class="logout-modal" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="logout-box"><div class="ic" id="confirmIcon">⚠️</div><h2 id="confirmTitle">تأكيد الإجراء</h2><p id="confirmMsg"></p><div class="logout-actions"><button class="btn btn-teal" id="confirmOkBtn" onclick="confirmActionOk()">تأكيد</button><button class="btn btn-light" onclick="cancelConfirmAction()">إلغاء</button></div></div></div>
 <div class="toast" id="toast"></div>
+<nav class="bottomnav" id="bottomNav"><button onclick="bottomNavGo('home')"><span class="ic">🏠</span>الرئيسية</button><button onclick="bottomNavGo('lessons')"><span class="ic">▶️</span>دروسي</button><button onclick="bottomNavGo('fav')"><span class="ic">🤍</span>المفضلة</button><button onclick="bottomNavGo('account')"><span class="ic">👤</span>حسابي</button><button class="logout" onclick="logout()"><span class="ic">🚪</span>خروج</button></nav>
 <footer>منصة الأستاذ <b style="color:var(--gold2)">محمد فتحي</b> — اللغة العربية الفصحى • مدرسة الخبيري<br>بالتوفيق والنجاح لجميع طلابنا 🌟</footer>
 <script>
 const P='mf_platform_';
@@ -407,8 +505,12 @@ function lessonCard(l,u,locks){const pl=playlists().find(p=>p.id===l.playlistId)
  (lockedBy?'<button class="btn btn-light" onclick="watch(\''+l.id+'\')">🔒 أكمل الدرس السابق أولًا</button>'
  :'<button class="btn btn-teal" onclick="watch(\''+l.id+'\')">'+(pct>0&&!done?'⏩ أكمل المشاهدة':'شاهد الدرس ▶️')+'</button>')+
  '</div></article>'}
-function platNav(){const secs=[['home','🏠 الرئيسية'],['lessons','🎬 دروسي'],['playlists','📚 قوائم التشغيل'],['quizzes','📝 اختباراتي'],['homework','📚 واجباتي'],['certs','🎓 شهاداتي'],['fav','⭐ المفضلة'],['board','🏆 لوحة الشرف'],['account','👤 حسابي']];
- return '<nav class="platnav">'+secs.map(x=>'<button class="'+(platSection===x[0]?'on':'')+'" onclick="platSection=\''+x[0]+'\';renderPlatform()">'+x[1]+'</button>').join('')+'<button onclick="installApp()">📱 تثبيت المنصة</button></nav>'}
+
+function bottomNavGo(sec){const u=me();if(u&&isActive(u)){platSection=sec;go('platform');renderPlatform()}else enterFlow()}
+function headSearchGo(){const v=($('headSearch')||{}).value||'';const u=me();if(u&&isActive(u)){platSearch=v.trim();platSection='lessons';go('platform');renderPlatform()}else go('auth','login')}
+function headBell(){const a=settings().announcement;toast(a?'📢 '+a:'🔔 لا توجد إشعارات جديدة الآن')}
+function platNav(){const secs=[['home','🏠 الرئيسية'],['lessons','▶️ دروسي'],['fav','🤍 المفضلة'],['quizzes','📝 الاختبارات'],['homework','📚 الواجبات'],['board','🏆 المتفوقين'],['certs','🎖️ الشهادات'],['playlists','📚 قوائم التشغيل'],['account','👤 حسابي']];
+ return '<nav class="platnav">'+secs.map(x=>'<button class="'+(platSection===x[0]?'on':'')+'" onclick="platSection=\''+x[0]+'\';renderPlatform()">'+x[1]+'</button>').join('')+'</nav>'}
 let platSearchTimer=null;
 function platSearchInput(inp){platSearch=inp.value;const pos=inp.selectionStart;clearTimeout(platSearchTimer);
  platSearchTimer=setTimeout(()=>{renderPlatform();
@@ -422,15 +524,18 @@ function renderPlatform(){const u=me();if(!u)return go('auth','login');if(!isAct
  const pct=total?Math.round(done/total*100):0;
  const next=ls.find(l=>!lessonDone(u,l)&&!locks[l.id]);
  const ann=settings().announcement;
- const head='<h1 style="font-size:clamp(1.8rem,4vw,2.6rem);margin:0" class="fadein">أهلًا بك يا '+esc(u.name)+' <span class="starbadge">⭐ '+(u.stars||0)+'</span></h1>'+
- '<p class="sub">'+esc(u.grade)+' • اشتراكك سارٍ حتى <b>'+new Date(u.expiry).toLocaleDateString('ar-EG')+'</b> ('+Math.max(0,Math.ceil((u.expiry-Date.now())/864e5))+' يومًا متبقيًا)</p>'+
- (ann?'<div class="ann">📢 '+esc(ann)+'</div>':'')+expiryBanner(u)+platNav();
+ const hwCount=homeworkList().filter(h=>h.userId===u.id).length;
+ const head=platNav()+
+ '<div class="refhero"><h1>مرحبًا بك في منصة أستاذ محمد فتحي</h1><p>معًا نحو التفوق في اللغة العربية</p><span class="pill">اللغة العربية .. طريقك للنجاح</span></div>'+
+ (ann?'<div class="ann">📢 '+esc(ann)+'</div>':'')+expiryBanner(u)+
+ '<div class="stats"><div class="stat welcomecard"><span class="avatar">🧑‍🎓</span><div><b>أهلًا وسهلًا يا '+esc(u.name)+'</b><div class="small">الصف: '+esc(u.grade)+'</div><span class="subbadge">✓ الاشتراك سارٍ حتى '+new Date(u.expiry).toLocaleDateString('ar-EG')+'</span></div></div>'+
+ '<div class="stat"><b>✅ '+done+'</b>الدروس المكتملة</div><div class="stat"><b>'+pct+'%</b>نسبة التقدم</div><div class="stat"><b>📚 '+hwCount+'</b>الواجبات المرسلة</div><div class="stat"><b>⭐ '+(u.stars||0)+'</b>عدد النجوم</div></div>';
  let body='';
  if(platSection==='home'){
-  body='<div class="motivate fadein"><h2 style="margin:0 0 8px">🌟 رحلتك في العربية تبدأ بخطوة كل يوم</h2><p style="margin:0;line-height:1.9">شاهد الدرس كاملًا، أجب عن سؤاله، واجمع النجوم ⭐ — كل درس يفتح لك الدرس الذي بعده.</p>'+
+  body='<div class="motivate"><h2 style="margin:0 0 8px">🌟 رحلتك في العربية تبدأ بخطوة كل يوم</h2><p style="margin:0;line-height:1.9">شاهد الدرس كاملًا، أجب عن سؤاله، واجمع النجوم ⭐ — كل درس يفتح لك الدرس الذي بعده.</p>'+
   (next?'<button class="btn btn-gold mt" onclick="watch(\''+next.id+'\')">⏩ درسك التالي: '+esc(next.title)+'</button>':total?'<p class="mt"><b>🎉 أكملت كل الدروس المتاحة، أحسنت يا بطل!</b></p>':'')+'</div>'+
-  '<div class="stats"><div class="stat"><b>⭐ '+(u.stars||0)+'</b>نجومك</div><div class="stat"><b>'+done+' / '+total+'</b>درس مكتمل</div><div class="stat"><b>'+pct+'%</b>نسبة إنجازك</div><div class="stat"><b>'+visiblePlaylists(u).length+'</b>قائمة تشغيل</div></div>'+
-  '<div class="card"><div class="row"><b>تقدمك في المنصة</b><span class="grow"></span><b>'+pct+'%</b></div><div class="bar mt"><i style="width:'+pct+'%"></i></div></div>'+
+  '<h2 style="margin:26px 0 12px">📋 قوائم التشغيل الخاصة بك</h2><div class="grid">'+visiblePlaylists(u).map(pl=>{const items=ls.filter(l=>l.playlistId===pl.id);const d=items.filter(l=>lessonDone(u,l)).length;const pc=items.length?Math.round(d/items.length*100):0;return '<div class="card plcard"><span class="ic">📚</span><div class="grow"><h3 style="margin:0 0 4px">'+esc(pl.name)+'</h3><div class="small">'+items.length+' درسًا • أكملت '+d+'</div><div class="bar" style="margin:8px 0"><i style="width:'+pc+'%"></i></div><b>'+pc+'%</b></div><button class="btn btn-teal btn-sm" onclick="platFilter=\''+pl.id+'\';platSection=\'lessons\';renderPlatform()">افتح ⬅️</button></div>'}).join('')+'</div>'+
+  '<div class="secbox mt"><h2>الأقسام الرئيسية</h2><div class="secgrid">'+[['board','🏆','المتفوقين'],['certs','🎖️','الشهادات'],['homework','💬','الأسئلة والواجبات'],['quizzes','📝','الاختبارات'],['fav','🤍','المفضلة'],['account','👤','حسابي']].map(x=>'<button onclick="platSection=\''+x[0]+'\';renderPlatform()"><span class="ic">'+x[1]+'</span>'+x[2]+'</button>').join('')+'</div></div>'+
   (ls.length?'<h2 style="margin:30px 0 12px">🎬 دروسك بالترتيب</h2><div class="lessons">'+ls.slice(0,6).map(l=>lessonCard(l,u,locks)).join('')+'</div>'
    :'<div class="card empty mt"><div class="ic">🎓</div><h3>الدروس قادمة قريبًا</h3>سيضيف الأستاذ الدروس هنا مرتبة في قوائم التشغيل.</div>');
  }
@@ -661,7 +766,7 @@ function recordAttempt(key,question,ok,lessonId){const rec={id:uid(),key,questio
 function applyBranding(){const s=settings();let name=s.platformName||'م / محمد فتحي';if(name==='منصة الأستاذ محمد فتحي'||name==='منصة محمد فتحي')name='م / محمد فتحي';
  const bn=$('brandName');if(bn)bn.innerHTML=esc(name).replace('محمد فتحي','<b>محمد فتحي</b>');
  const bt=$('brandTag');if(bt)bt.textContent=s.tagline||'مدرسة الخبيري • اللغة العربية الفصحى';
- const bm=$('brandMark');if(bm)bm.innerHTML=s.logo?'<img src="'+s.logo+'" alt="">':'ع';
+ const bm=$('brandMark');if(bm)bm.innerHTML=s.logo?'<img src="'+s.logo+'" alt="">':'📖';
  const tp=$('teacherPhotoBox');if(tp)tp.innerHTML=s.teacherPhoto?'<img class="teacher-photo" src="'+s.teacherPhoto+'" alt="الأستاذ محمد فتحي">':'<div class="teacher-init">م</div>';
  document.title=name+' | اللغة العربية الفصحى'}
 const _applySettings0=applySettings;
