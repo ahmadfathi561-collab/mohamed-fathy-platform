@@ -182,6 +182,54 @@ body.dark #sideBtns button.on{background:linear-gradient(135deg,#f8d878,#e0aa3e)
  .bottomnav button .ic{display:block;font-size:1.25rem}
  .bottomnav button.logout{background:linear-gradient(135deg,#d63a2a,#b92c1e);color:#fff}
 }
+/* ===== Admin mobile fix 2026-12-31 (layout only) ===== */
+#adminBox{min-width:0}
+@media(max-width:900px){
+ .dash{grid-template-columns:minmax(0,1fr);gap:16px}
+ .side{display:block;overflow:visible;width:100%;position:static;padding:16px}
+ #sideBtns{grid-template-columns:repeat(3,1fr)}
+ .side .btn-logout{display:block;width:100%}
+}
+@media(max-width:640px){
+ body{padding-bottom:0}
+ .wrap{width:calc(100% - 20px)}
+ .topin{flex-wrap:nowrap;padding:8px 0;gap:8px}
+ .logo{font-size:.92rem;gap:6px;white-space:nowrap}
+ .mark{width:38px;height:38px;font-size:1.45rem;flex:0 0 auto}
+ .nav{margin-inline-start:auto;flex-wrap:nowrap;gap:6px}
+ .nav .btn{padding:8px 12px;font-size:.82rem;white-space:nowrap;min-height:40px}
+ .dash{padding:16px 0 36px}
+ .side{padding:14px;border-radius:20px}
+ .side>div:first-child{padding:2px 4px 12px!important}
+ #sideBtns{grid-template-columns:1fr 1fr;gap:9px}
+ #sideBtns button{padding:15px 4px;font-size:.9rem;min-height:54px;white-space:normal}
+ .side button.btn-logout{padding:14px;min-height:50px;font-size:1rem;text-align:center;background:linear-gradient(135deg,#d63a2a,#b92c1e)!important;color:#fff!important}
+ .panel{margin:18px auto;padding:22px 18px}
+ .card{padding:18px 15px}
+ .stats{grid-template-columns:1fr 1fr;gap:10px}
+ .stat{padding:15px 8px}.stat b{font-size:1.6rem}
+ .lessons{grid-template-columns:minmax(0,1fr)}
+ .grid,.steps{grid-template-columns:minmax(0,1fr)}
+ .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-inline:-4px;padding-inline:4px}
+ .tblwrap table{min-width:560px}
+ th,td{padding:10px 8px}
+ .inp,select.inp,textarea.inp{font-size:16px;padding:12px 13px}
+ .btn{min-height:44px}
+ .btn-sm{min-height:38px}
+ .row .btn{flex:1 1 auto}
+ .chips{gap:7px}.chip{padding:8px 13px}
+ .modal{padding:12px 8px}.mbox{padding:20px 15px}
+ .toast{width:calc(100vw - 28px);border-radius:18px;padding:13px 16px}
+ .logout-box{padding:24px 18px}
+ h2{font-size:1.35rem}
+ img.thumb{width:76px;height:52px}
+}
+@media(max-width:380px){
+ .logo{font-size:.84rem}
+ .nav .btn{padding:7px 9px;font-size:.78rem}
+ #sideBtns button{font-size:.84rem;padding:13px 2px}
+ .stats{gap:8px}
+}
 </style>
 </head><body>
 <header class="top"><div class="wrap topin">
