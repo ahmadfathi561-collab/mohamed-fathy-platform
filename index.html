@@ -287,6 +287,12 @@ body.dark #sideBtns button.on{background:linear-gradient(135deg,#f8d878,#e0aa3e)
  .bottomnav button .ic{display:block;font-size:1.25rem}
  .bottomnav button.logout{background:linear-gradient(135deg,#d63a2a,#b92c1e);color:#fff}
 }
+.gradepick{margin-top:22px}.gradegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.gradebtn{border:2px solid rgba(217,164,65,.55);background:linear-gradient(145deg,#ffffff,#eef7f5);color:#082f3a;border-radius:20px;padding:22px 12px;font:inherit;font-weight:900;font-size:1.08rem;cursor:pointer;box-shadow:0 10px 24px rgba(8,47,58,.12);transition:.2s}
+.gradebtn:hover,.gradebtn:focus{transform:translateY(-3px);border-color:var(--gold);outline:none}.gradebtn .ic{display:block;font-size:2rem;margin-bottom:8px}
+.gradebtn small{display:block;color:#5b7280;font-weight:800;margin-top:5px}
+body.dark .gradebtn{background:linear-gradient(145deg,#123845,#0b2b36);color:#fff}body.dark .gradebtn small{color:#cfe6e3}
+@media(max-width:640px){.gradegrid{grid-template-columns:repeat(2,1fr);gap:10px}.gradebtn{padding:18px 8px;font-size:1rem}}
 </style>
 </head><body>
 <header class="top"><div class="wrap topin">
@@ -294,41 +300,34 @@ body.dark #sideBtns button.on{background:linear-gradient(135deg,#f8d878,#e0aa3e)
 <div class="headsearch"><span>🔍</span><input id="headSearch" placeholder="ابحث في الدروس..." onkeydown="if(event.key==='Enter')headSearchGo()"></div><button class="bellbtn" onclick="headBell()" title="الإشعارات" aria-label="الإشعارات">🔔</button>
 <nav class="nav">
 <button class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleDark()" title="الوضع النهاري — اضغط للتبديل إلى الوضع الليلي" aria-label="التبديل بين الوضع النهاري والليلي">☀️</button>
-<span id="navGuest"><button class="btn btn-ghost btn-sm" onclick="go('auth','login')">تسجيل الدخول</button>
-<button class="btn btn-gold btn-sm" onclick="go('auth','register')">اشترك الآن</button></span>
+<span id="navGuest"><button class="btn btn-gold btn-sm" onclick="go('home')">اختر صفك</button>
+<button class="btn btn-ghost btn-sm" onclick="go('auth','login')">تسجيل الدخول</button></span>
 <span id="navUser" style="display:none"><span class="starbadge" id="navStars" title="نجومك">⭐ 0</span> <button class="btn btn-gold btn-sm hide-m" onclick="enterFlow()">منصتي</button>
 <button class="btn btn-logout btn-sm" onclick="logout()" title="تسجيل الخروج" aria-label="تسجيل الخروج">🚪<span class="hide-m"> تسجيل الخروج</span></button></span>
 </nav></div></header>
 
 <main id="view-home" class="view on">
+<section id="gradePick" class="gradepick"><div class="wrap"><div class="sec-head"><h2>مرحبًا بك في منصة أستاذ محمد فتحي — اختر صفك الدراسي</h2><p>اضغط على صفك وستدخل مباشرة إلى الفيديوهات المتاحة لك</p></div>
+<div class="gradegrid" id="gradeGrid"></div></div></section>
 <div class="hero"><div class="wrap heroin">
 <div><span class="eyebrow" id="brandTag">مدرسة الخبيري • اللغة العربية الفصحى</span>
 <h1>مرحبًا بك في منصة أستاذ <span class="gold">محمد فتحي</span></h1><p style="font-size:1.35rem;font-weight:900;color:var(--gold2)">معًا نحو التفوق في اللغة العربية</p>
-<p>اللغة العربية.. طريقك للنجاح 🌟 دروس منظمة في قوائم تشغيل مرتبة، مع اختبارات قصيرة ومتابعة لتقدمك وإجابة عن أسئلتك داخل كل درس.</p>
-<div class="row"><button class="btn btn-gold" onclick="go('auth','register')">ابدأ الاشتراك الآن 🚀</button>
-<button class="btn btn-ghost" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">كيف أشترك؟</button></div></div>
-<div class="hero-card"><div id="teacherPhotoBox"></div><div>الاشتراك في المنصة</div><div class="price"><span class="js-price">300</span> جنيه شهريًا</div><div>مدة الاشتراك: 30 يومًا</div><div>الدفع عبر اتصالات كاش أو إنستاباي</div><div dir="ltr" style="font-weight:900;font-size:1.2rem">01122447271</div>
-<ul><li>✅ كل دروس وقوائم التشغيل</li><li>✅ اختبارات وقياس مستوى</li><li>✅ أسئلة داخل الدروس وردود الأستاذ</li><li>✅ متابعة تقدمك ولوحة الشرف</li></ul>
-<button class="btn btn-gold" style="width:100%" onclick="go('auth','register')">سجّل واشترك</button></div>
+<p>اختر صفك الدراسي وادخل مباشرة إلى قوائم التشغيل وفيديوهات الدروس المتاحة لك.</p></div>
+<div class="hero-card"><div id="teacherPhotoBox"></div><div style="font-weight:900;font-size:1.25rem">ابدأ التعلم الآن 🎬</div>
+<p>دروس منظمة في قوائم تشغيل مرتبة، مع سؤال بعد كل درس وواجب ومتابعة لتقدمك ونجومك.</p>
+<button class="btn btn-gold" style="width:100%" onclick="document.getElementById('gradePick').scrollIntoView({behavior:'smooth'})">اختر صفك وادخل الدروس ▶️</button></div>
 </div></div>
 <section><div class="wrap"><div class="sec-head"><h2>لماذا المنصة؟</h2><p>تجربة تعليمية مرتبة تجعل المذاكرة أسهل وأمتع</p></div>
 <div class="grid">
 <div class="card feat"><div class="ic">🎬</div><h3>دروس فيديو منظمة</h3><p>كل درس في قائمة تشغيله بالترتيب، مع صورة غلاف ووصف واضح ومرفقات.</p></div>
-<div class="card feat"><div class="ic">📝</div><h3>اختبارات فورية</h3><p>اختبار قصير بعد كل قائمة تشغيل، ونتيجتك تظهر فورًا.</p></div>
-<div class="card feat"><div class="ic">💬</div><h3>اسأل الأستاذ</h3><p>اكتب سؤالك داخل الدرس، وسيصلك رد الأستاذ في نفس المكان.</p></div>
-<div class="card feat"><div class="ic">🏆</div><h3>تقدم ولوحة شرف</h3><p>تابع نسبة إنجازك، وأكمل من حيث توقفت، ونافس زملاءك.</p></div>
-</div></div></section>
-<section id="how" style="background:var(--soft)"><div class="wrap"><div class="sec-head"><h2>كيف تشترك؟</h2><p>أربع خطوات بسيطة وتدخل المنصة</p></div>
-<div class="steps">
-<div class="card step"><div class="n">1</div><h3>سجّل حسابك</h3><p>اسمك الثنائي ورقم هاتف والدك وصفك الدراسي وكلمة مرور.</p></div>
-<div class="card step"><div class="n">2</div><h3>حوّل الاشتراك</h3><p><span class="js-price">300</span> جنيه شهريًا عبر اتصالات كاش أو انستاباي على <b dir="ltr">01122447271</b></p></div>
-<div class="card step"><div class="n">3</div><h3>ارفع صورة التحويل</h3><p>أرسل لقطة شاشة التحويل من صفحة الاشتراك.</p></div>
-<div class="card step"><div class="n">4</div><h3>ادخل المنصة</h3><p>بعد تأكيد الدفع خلال 10 إلى 15 دقيقة تفتح المنصة تلقائيًا.</p></div>
+<div class="card feat"><div class="ic">📝</div><h3>أسئلة واختبارات</h3><p>سؤال بعد كل درس واختبارات قصيرة، ونتيجتك تظهر فورًا.</p></div>
+<div class="card feat"><div class="ic">📚</div><h3>واجبات وتقدم</h3><p>سلّم واجبك وتابع نسبة إنجازك ونجومك من جهازك.</p></div>
+<div class="card feat"><div class="ic">🏆</div><h3>شهادات ولوحة شرف</h3><p>أكمل قوائم التشغيل واحصل على شهادات الإتمام.</p></div>
 </div></div></section>
 </main>
 
 <main id="view-auth" class="view"><div class="wrap"><div class="panel">
-<h2 id="authTitle">إنشاء حساب طالب</h2><p class="sub">سجّل بياناتك للاشتراك في منصة الأستاذ محمد فتحي.</p>
+<h2 id="authTitle">إنشاء حساب طالب</h2><p class="sub">إنشاء الحساب اختياري لحفظ تقدمك، ويمكنك دخول الدروس مباشرة باختيار صفك من الصفحة الرئيسية.</p>
 <div class="tabs"><button id="tabReg" class="on" onclick="authTab('register')">حساب جديد</button><button id="tabLog" onclick="authTab('login')">تسجيل الدخول</button></div>
 <form id="formReg" onsubmit="return doRegister(event)">
 <label>الاسم الثنائي للطالب</label><input class="inp" id="rName" placeholder="مثال: أحمد محمد" autocomplete="name"><div class="err" id="eName"></div>
@@ -336,7 +335,7 @@ body.dark #sideBtns button.on{background:linear-gradient(135deg,#f8d878,#e0aa3e)
 <label>الصف الدراسي</label><select class="inp" id="rGrade"></select>
 <label>كلمة المرور</label><div class="pass"><input class="inp" id="rPass" type="password" dir="ltr" style="text-align:left" placeholder="Example: Arabic@2026" oninput="pwCheck()"><button type="button" class="eye" onclick="eye('rPass',this)">👁️</button></div><div class="pwcheck"><span id="pwLen">○ 8 أحرف على الأقل</span><span id="pwUp">○ حرف إنجليزي كبير A-Z</span><span id="pwLow">○ حرف إنجليزي صغير a-z</span><span id="pwNum">○ رقم 0-9</span><span id="pwSym">○ رمز مثل @ # $ %</span><span id="pwMatch">○ تأكيد كلمة المرور مطابق</span></div><div class="err" id="ePass"></div>
 <label>تأكيد كلمة المرور</label><div class="pass"><input class="inp" id="rPass2" type="password" dir="ltr" style="text-align:left" placeholder="Repeat password" oninput="pwCheck()"><button type="button" class="eye" onclick="eye('rPass2',this)">👁️</button></div><div class="err" id="ePass2"></div>
-<button class="btn btn-teal mt" style="width:100%">إنشاء الحساب والمتابعة للاشتراك</button></form>
+<button class="btn btn-teal mt" style="width:100%">إنشاء الحساب ودخول الدروس</button></form>
 <form id="formLog" style="display:none" onsubmit="return doLogin(event)">
 <label>رقم هاتف الأب المسجل</label><input class="inp" id="lPhone" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right">
 <label>كلمة المرور</label><div class="pass"><input class="inp" id="lPass" type="password" dir="ltr" style="text-align:left" placeholder="Password"><button type="button" class="eye" onclick="eye('lPass',this)">👁️</button></div>
@@ -389,6 +388,18 @@ function seed(){} seed();
 const settings=()=>Object.assign({price:300,etisalat:'01122447271',instapay:'01122447271',announcement:'',sequential:true,platformName:'م / محمد فتحي',tagline:'مدرسة الخبيري • اللغة العربية الفصحى',teacherPhoto:'',logo:''},load('settings',{}));
 const users=()=>load('users',[]), requests=()=>load('requests',[]), lessons=()=>load('lessons',[]), playlists=()=>load('playlists',[]);
 const me=()=>{const id=load('session',null);return users().find(u=>u.id===id)||null};
+const GUEST_ID='guest-local';
+function savedGuest(){try{return JSON.parse(localStorage.getItem(P+'guestUser')||'null')}catch(e){return null}}
+function ensureGuest(grade){let g=savedGuest()||{id:GUEST_ID,name:'طالب المنصة',phone:'',grade:grade||GRADES[0],pass:'',status:'guest',expiry:null,created:Date.now(),watched:[],favs:[],quizScores:{},lastLesson:null,stars:0,answeredKeys:[],progress:{}};
+ g.id=GUEST_ID;g.status='guest';if(grade)g.grade=grade;
+ try{localStorage.setItem(P+'guestUser',JSON.stringify(g));localStorage.setItem(P+'guestGrade',g.grade)}catch(e){}
+ if(DB){const i=DB.users.findIndex(u=>u.id===GUEST_ID);if(i>=0)DB.users[i]=g;else DB.users.push(g)}
+ return g}
+function chooseGrade(grade){if(!GRADES.includes(grade))return;const u=me();
+ if(u&&u.id!==GUEST_ID){platFilter='all';platSearch='';platSection='home';return go('platform')}
+ ensureGuest(grade);save('session',GUEST_ID);platFilter='all';platSearch='';platSection='home';go('platform')}
+function renderGradeGrid(){const box=$('gradeGrid');if(!box)return;const icons=['🌱','📖','✏️','📚','🌟','🚀','🎯','🏆','🎓'];
+ box.innerHTML=GRADES.map((g,i)=>'<button class="gradebtn" onclick="chooseGrade(\''+g+'\')"><span class="ic">'+icons[i]+'</span>'+g+'<small>ادخل إلى الدروس ▶️</small></button>').join('')}
 let toastT;function toast(m,ms){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms||3400)}
 document.addEventListener('DOMContentLoaded',()=>{const t=$('toast');if(t)t.addEventListener('click',()=>{clearTimeout(toastT);t.classList.remove('on')})});
 function applySettings(){const s=settings();document.querySelectorAll('.js-price').forEach(e=>e.textContent=s.price);
@@ -449,13 +460,11 @@ function confirmActionOk(){const cb=confirmCb;cancelConfirmAction();if(cb)cb()}
 $('confirmModal').addEventListener('click',e=>{if(e.target.id==='confirmModal')cancelConfirmAction()});
 function confirmLogout(){$('logoutModal').classList.remove('on');stopPlayer();localStorage.removeItem(P+'session');go('home')}
 function isActive(u){return u&&u.status==='approved'&&u.expiry&&u.expiry>Date.now()}
-function enterFlow(){const u=me();if(!u)return go('auth','login');
- if(isActive(u)){if(!checkDevice(u)){go('home');return}return go('platform')}
- if(u.status==='pending')return go('waiting');
- go('subscribe')}
-function renderSubscribe(){const u=me();if(!u)return go('auth','register');
+function enterFlow(){const u=me();if(!u)return go('home');
+ if(u.id!==GUEST_ID&&u.deviceId&&u.deviceId!==deviceId()){localStorage.removeItem(P+'session');toast('🔒 '+DEVICE_MSG);return go('home')}
+ platSection='home';return go('platform')}function renderSubscribe(){const u=me();if(!u||u.id===GUEST_ID){$('subHello').innerHTML='الاشتراك اختياري، والدروس متاحة لك مباشرة بعد اختيار صفك. لإرسال طلب اشتراك أنشئ حسابًا أولًا.';return}
  const expired=u.status==='approved'&&u.expiry&&u.expiry<=Date.now();
- $('subHello').innerHTML='أهلًا <b>'+esc(u.name)+'</b> ('+esc(u.grade)+') — '+(expired?'انتهى اشتراكك، جدّد اشتراكك للمتابعة:':'أكمل اشتراكك للدخول إلى المنصة:')+(u.status==='rejected'?'<br><b style="color:#c0392b">تم رفض طلب الدفع السابق، تأكد من التحويل وأرسل صورة واضحة.</b>':'')}
+ $('subHello').innerHTML='أهلًا <b>'+esc(u.name)+'</b> ('+esc(u.grade)+') — '+(expired?'انتهى اشتراكك، ويمكنك التجديد اختياريًا والدروس متاحة لك مباشرة:':'معلومات الاشتراك الاختياري، والدروس متاحة لك مباشرة:')+(u.status==='rejected'?'<br><b style="color:#c0392b">تم رفض طلب الدفع السابق، تأكد من التحويل وأرسل صورة واضحة.</b>':'')}
 function copyNum(which){const n=settings()[which];navigator.clipboard&&navigator.clipboard.writeText(n);toast('تم نسخ الرقم '+n+' 📋')}
 let shotData='';
 function readImage(file,maxKB,cb){if(!file)return;if(file.size>maxKB*1024){toast('حجم الصورة كبير، اختر صورة أصغر من '+Math.round(maxKB/1024)+' ميجا');return}
@@ -471,7 +480,7 @@ function renderWaiting(){const u=me();if(!u)return;
  $('waitInfo').innerHTML='<b>'+esc(u.name)+'</b> • '+esc(u.grade)+'<br>رقم هاتف الأب: <span dir="ltr">'+esc(u.phone)+'</span>'}
 function checkStatus(){const u=me();if(!u)return;
  if(isActive(u)){toast('تم تأكيد الدفع 🎉 أهلًا بك في المنصة');go('platform')}
- else if(u.status==='rejected'){toast('تم رفض طلب الدفع، راجع بيانات التحويل');go('subscribe')}}
+ else if(u.status==='rejected'){toast('تم رفض طلب الدفع، راجع بيانات التحويل من معلومات الاشتراك الاختياري في حسابك');go('platform')}}
 window.addEventListener('storage',e=>{if(e.key===P+'users'&&$('view-waiting').classList.contains('on'))checkStatus()});
 /* IndexedDB for uploaded video files */
 function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('mf_platform_db',1);
@@ -506,8 +515,8 @@ function lessonCard(l,u,locks){const pl=playlists().find(p=>p.id===l.playlistId)
  :'<button class="btn btn-teal" onclick="watch(\''+l.id+'\')">'+(pct>0&&!done?'⏩ أكمل المشاهدة':'شاهد الدرس ▶️')+'</button>')+
  '</div></article>'}
 
-function bottomNavGo(sec){const u=me();if(u&&isActive(u)){platSection=sec;go('platform');renderPlatform()}else enterFlow()}
-function headSearchGo(){const v=($('headSearch')||{}).value||'';const u=me();if(u&&isActive(u)){platSearch=v.trim();platSection='lessons';go('platform');renderPlatform()}else go('auth','login')}
+function bottomNavGo(sec){if(sec==='home'&&!me())return go('home');if(!me()){ensureGuest(localStorage.getItem(P+'guestGrade')||GRADES[0]);save('session',GUEST_ID)}platSection=sec;go('platform')}
+function headSearchGo(){const v=($('headSearch')||{}).value||'';if(!me()){ensureGuest(localStorage.getItem(P+'guestGrade')||GRADES[0]);save('session',GUEST_ID)}platSearch=v.trim();platSection='lessons';go('platform')}
 function headBell(){const a=settings().announcement;toast(a?'📢 '+a:'🔔 لا توجد إشعارات جديدة الآن')}
 function platNav(){const secs=[['home','🏠 الرئيسية'],['lessons','▶️ دروسي'],['fav','🤍 المفضلة'],['quizzes','📝 الاختبارات'],['homework','📚 الواجبات'],['board','🏆 المتفوقين'],['certs','🎖️ الشهادات'],['playlists','📚 قوائم التشغيل'],['account','👤 حسابي']];
  return '<nav class="platnav">'+secs.map(x=>'<button class="'+(platSection===x[0]?'on':'')+'" onclick="platSection=\''+x[0]+'\';renderPlatform()">'+x[1]+'</button>').join('')+'</nav>'}
@@ -517,7 +526,7 @@ function platSearchInput(inp){platSearch=inp.value;const pos=inp.selectionStart;
   const refocus=()=>{const n=document.getElementById('platSearchInp');
    if(n&&document.activeElement!==n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}};
   refocus();requestAnimationFrame(refocus);setTimeout(refocus,60)},180)}
-function renderPlatform(){const u=me();if(!u)return go('auth','login');if(!isActive(u))return enterFlow();
+function renderPlatform(){const u=me();if(!u)return go('home');
  navState();
  const ls=myLessons(u),locks=lockMap(u);issueCertificates(u);
  const total=ls.length,done=ls.filter(l=>lessonDone(u,l)).length;
@@ -528,7 +537,7 @@ function renderPlatform(){const u=me();if(!u)return go('auth','login');if(!isAct
  const head=platNav()+
  '<div class="refhero"><h1>مرحبًا بك في منصة أستاذ محمد فتحي</h1><p>معًا نحو التفوق في اللغة العربية</p><span class="pill">اللغة العربية .. طريقك للنجاح</span></div>'+
  (ann?'<div class="ann">📢 '+esc(ann)+'</div>':'')+expiryBanner(u)+
- '<div class="stats"><div class="stat welcomecard"><span class="avatar">🧑‍🎓</span><div><b>أهلًا وسهلًا يا '+esc(u.name)+'</b><div class="small">الصف: '+esc(u.grade)+'</div><span class="subbadge">✓ الاشتراك سارٍ حتى '+new Date(u.expiry).toLocaleDateString('ar-EG')+'</span></div></div>'+
+ '<div class="stats"><div class="stat welcomecard"><span class="avatar">🧑‍🎓</span><div><b>أهلًا وسهلًا يا '+esc(u.name)+'</b><div class="small">الصف: '+esc(u.grade)+'</div><span class="subbadge">'+(u.id===GUEST_ID?'▶️ دخول مباشر إلى دروس '+esc(u.grade):isActive(u)?'✓ الاشتراك سارٍ حتى '+new Date(u.expiry).toLocaleDateString('ar-EG'):'▶️ الدروس متاحة لك مباشرة')+'</span></div></div>'+
  '<div class="stat"><b>✅ '+done+'</b>الدروس المكتملة</div><div class="stat"><b>'+pct+'%</b>نسبة التقدم</div><div class="stat"><b>📚 '+hwCount+'</b>الواجبات المرسلة</div><div class="stat"><b>⭐ '+(u.stars||0)+'</b>عدد النجوم</div></div>';
  let body='';
  if(platSection==='home'){
@@ -567,11 +576,19 @@ function renderPlatform(){const u=me();if(!u)return go('auth','login');if(!isAct
  else if(platSection==='homework'){body=homeworkSection(u,ls)}
  else if(platSection==='certs'){body=certSection(u)}
  else if(platSection==='account'){
-  body='<h2>👤 حسابي</h2><div class="card mt"><h3>'+esc(u.name)+' <span class="starbadge">⭐ '+(u.stars||0)+'</span></h3>'+
-  '<p>الصف: <b>'+esc(u.grade)+'</b><br>رقم هاتف الأب: <b dir="ltr">'+esc(u.phone)+'</b><br>انتهاء الاشتراك: <b>'+new Date(u.expiry).toLocaleDateString('ar-EG')+'</b><br>دروس مكتملة: <b>'+done+' / '+total+'</b></p>'+
-  '<p class="small">📱 الحساب مرتبط بجهاز واحد لحماية اشتراكك. لتغيير الجهاز تواصل مع الإدارة.</p>'+
-  '<h3 class="mt">🔐 تغيير كلمة المرور</h3><label>كلمة المرور الحالية</label><input class="inp" id="cpOld" type="password" dir="ltr" style="text-align:left"><label>كلمة المرور الجديدة</label><input class="inp" id="cpNew" type="password" dir="ltr" style="text-align:left"><label>تأكيد كلمة المرور الجديدة</label><input class="inp" id="cpNew2" type="password" dir="ltr" style="text-align:left"><button class="btn btn-teal mt" onclick="changeStudentPassword()">تغيير كلمة المرور</button><br>'+
-  '<button class="btn btn-logout mt" onclick="logout()" title="تسجيل الخروج">🚪 تسجيل الخروج</button></div>';
+  if(u.id===GUEST_ID){
+   body='<h2>👤 حسابي</h2><div class="card mt"><h3>طالب المنصة <span class="starbadge">⭐ '+(u.stars||0)+'</span></h3>'+
+   '<p>الصف الحالي: <b>'+esc(u.grade)+'</b><br>دروس مكتملة: <b>'+done+' / '+total+'</b></p>'+
+   '<p class="small">تقدمك ونجومك ومفضلتك محفوظة على هذا الجهاز. إنشاء حساب اختياري، والدروس متاحة لك مباشرة.</p>'+
+   '<h3 class="mt">تغيير الصف الدراسي</h3><div class="gradegrid">'+GRADES.map(g=>'<button class="gradebtn" onclick="chooseGrade(\''+g+'\')">'+g+'</button>').join('')+'</div>'+
+   '<div class="row mt"><button class="btn btn-teal" onclick="go(\'auth\',\'login\')">تسجيل الدخول</button><button class="btn btn-gold" onclick="go(\'auth\',\'register\')">إنشاء حساب اختياري</button><button class="btn btn-light" onclick="go(\'subscribe\')">معلومات الاشتراك الاختياري</button></div></div>';
+  }else{
+   body='<h2>👤 حسابي</h2><div class="card mt"><h3>'+esc(u.name)+' <span class="starbadge">⭐ '+(u.stars||0)+'</span></h3>'+
+   '<p>الصف: <b>'+esc(u.grade)+'</b><br>رقم هاتف الأب: <b dir="ltr">'+esc(u.phone)+'</b><br>'+(isActive(u)?'انتهاء الاشتراك: <b>'+new Date(u.expiry).toLocaleDateString('ar-EG')+'</b>':'الدروس متاحة لك مباشرة، والاشتراك اختياري.')+'<br>دروس مكتملة: <b>'+done+' / '+total+'</b></p>'+
+   '<button class="btn btn-light" onclick="go(\'subscribe\')">معلومات الاشتراك الاختياري</button>'+
+   '<h3 class="mt">🔐 تغيير كلمة المرور</h3><label>كلمة المرور الحالية</label><input class="inp" id="cpOld" type="password" dir="ltr" style="text-align:left"><label>كلمة المرور الجديدة</label><input class="inp" id="cpNew" type="password" dir="ltr" style="text-align:left"><label>تأكيد كلمة المرور الجديدة</label><input class="inp" id="cpNew2" type="password" dir="ltr" style="text-align:left"><button class="btn btn-teal mt" onclick="changeStudentPassword()">تغيير كلمة المرور</button><br>'+
+   '<button class="btn btn-logout mt" onclick="logout()" title="تسجيل الخروج">🚪 تسجيل الخروج</button></div>';
+  }
  }
  $('platformBox').innerHTML=head+body;
 }
@@ -585,7 +602,7 @@ async function changeStudentPassword(){const u=me();if(!u)return;const oldP=$('c
    try{const up=await sb.from('students').update({password_hash:await sha256(newP)}).eq('id',u.id);if(up.error)throw up.error;
     toast('تم تغيير كلمة المرور بنجاح ✅');renderPlatform()}catch(err){sbFail(err)}});
  }catch(err){sbFail(err)}}
-function updateMe(fn){const us=users();const u=us.find(x=>x.id===load('session',null));if(u){fn(u);save('users',us)}return u}
+function updateMe(fn){const us=users();const u=us.find(x=>x.id===load('session',null));if(u){fn(u);if(u.id===GUEST_ID){try{localStorage.setItem(P+'guestUser',JSON.stringify(u))}catch(e){}}else save('users',us)}return u}
 function toggleFav(id){updateMe(u=>{u.favs=u.favs||[];u.favs=u.favs.includes(id)?u.favs.filter(x=>x!==id):[...u.favs,id]});renderPlatform()}
 /* ---- Sequential player ---- */
 let curLesson=null,ytPlayer=null,progTimer=null,curQIndex=0;
@@ -677,7 +694,7 @@ async function watch(id){const u=me();const l=lessons().find(x=>x.id===id);if(!l
    else player='<div style="color:#fff;display:grid;place-items:center;height:100%;padding:20px;text-align:center"><div><a class="btn btn-gold" target="_blank" href="'+esc(l.videoUrl)+'">فتح رابط الدرس ▶️</a><p>بعد مشاهدة الدرس كاملًا اضغط زر الإكمال بالأسفل</p><button class="btn btn-teal" onclick="manualComplete(\''+id+'\')">✓ أنهيت مشاهدة الدرس كاملًا</button></div></div>'}
  const qs=load('questions',[]).filter(q=>q.lessonId===id);
  $('modalBox').innerHTML='<h2 style="margin:0 40px 6px 0">'+esc(l.title)+' <span class="starbadge">⭐ '+(u.stars||0)+'</span></h2><p class="sub">'+esc(l.desc||'')+'</p>'+
- '<div class="vid">'+player+watermarkHTML(u.name+' • '+u.phone)+'</div>'+(hasVideo?playerControlsHTML(isYT):'')+
+ '<div class="vid">'+player+watermarkHTML(u.id===GUEST_ID?u.name+' • '+u.grade:u.name+' • '+u.phone)+'</div>'+(hasVideo?playerControlsHTML(isYT):'')+
  '<div class="vprog"><div class="vbar"><i id="vBarFill"></i></div><div id="vProgTxt" class="small mt">جارٍ تحميل الفيديو...</div>'+
  '<div class="small">⏩ لا يمكن التقديم قبل المشاهدة، والدرس يكتمل عند مشاهدة 95% منه.</div></div>'+
  '<div id="lessonQBox" class="mt"></div>'+homeworkHTML(l,u)+
@@ -749,7 +766,7 @@ function checkDevice(u){const d=deviceId();const us=users();const x=us.find(y=>y
  if(!x.deviceId){x.deviceId=d;x.deviceAt=Date.now();save('users',us);return true}
  if(x.deviceId!==d){toast('🔒 '+DEVICE_MSG);return false}return true}
 function expiryBanner(u){if(!u||!u.expiry)return'';const days=Math.ceil((u.expiry-Date.now())/864e5);
- return days<=5&&days>=0?'<div class="ann">⏰ اشتراكك ينتهي خلال '+days+' يومًا. جدّد اشتراكك الآن حتى لا تتوقف دروسك. <button class="btn btn-teal btn-sm" onclick="go(\'subscribe\')">تجديد الاشتراك</button></div>':''}
+ return days<=5&&days>=0?'<div class="ann">⏰ اشتراكك ينتهي خلال '+days+' يومًا. الاشتراك اختياري والدروس متاحة لك مباشرة. <button class="btn btn-teal btn-sm" onclick="go(\'subscribe\')">معلومات الاشتراك</button></div>':''}
 function watermarkHTML(txt){return '<div class="wm" id="wm" style="top:12px;inset-inline-start:12px">'+esc(txt)+'</div>'}
 let wmTimer=null;
 function startWatermark(){clearInterval(wmTimer);const pos=[['12px','12px','auto','auto'],['12px','auto','12px','auto'],['auto','12px','auto','14%'],['auto','auto','12px','14%'],['42%','38%','auto','auto']];let i=0;
@@ -784,7 +801,7 @@ function submitHomework(lessonId){const inp=$('hwFile');const f=inp&&inp.files[0
  if(f.size>3500*1024)return toast('حجم الملف كبير، اختر ملفًا أصغر من 3.5 ميجا');
  confirmAction('تسليم الواجب','هل أنت متأكد من تسليم ملف «'+f.name+'» كإجابة للواجب؟','تأكيد التسليم ✓',false,()=>{
  const r=new FileReader();r.onload=()=>{const hw=homeworkList();hw.push({id:uid(),userId:me().id,studentName:me().name,lessonId,file:r.result,name:f.name,type:f.type,date:Date.now(),status:'pending',score:'',comment:'',starAwarded:false});
-  try{save('homework',hw)}catch(e){return toast('مساحة التخزين ممتلئة، قلّل حجم الملف')}
+  try{if(me()&&me().id===GUEST_ID)localStorage.setItem(P+'guestHomework',JSON.stringify(hw.filter(h=>h.userId===GUEST_ID)));save('homework',hw)}catch(e){return toast('مساحة التخزين ممتلئة، قلّل حجم الملف')}
   toast('تم تسليم الواجب بنجاح 📚');watch(lessonId)};r.readAsDataURL(f)})}
 function homeworkSection(u,ls){const items=ls.filter(l=>l.homework);const subs=homeworkList().filter(h=>h.userId===u.id);
  return '<h2>📚 واجباتي</h2><p class="small">سلّم واجب كل درس بعد مشاهدته، وستصلك الدرجة وتعليق الأستاذ هنا، ونجمة ⭐ عند التصحيح.</p>'+
@@ -796,7 +813,7 @@ function issueCertificates(u){const certs=load('certificates',[]);let changed=fa
  visiblePlaylists(u).forEach(pl=>{const items=myLessons(u).filter(l=>l.playlistId===pl.id);
   if(items.length&&items.every(l=>lessonDone(u,l))&&!certs.some(c=>c.userId===u.id&&c.playlistId===pl.id)){
    certs.push({id:uid(),userId:u.id,studentName:u.name,grade:u.grade,playlistId:pl.id,playlistName:pl.name,date:Date.now(),stars:u.stars||0});changed=true}});
- if(changed)save('certificates',certs);return certs.filter(c=>c.userId===u.id)}
+ if(changed)save('certificates',certs);return certs.filter(c=>c.userId===u.id&&c.grade===u.grade)}
 function certSection(u){const certs=issueCertificates(u);
  return '<h2>🎓 شهاداتي</h2><p class="small">تحصل على شهادة إتمام عند إنهاء كل دروس قائمة تشغيل وأسئلتها.</p>'+
  (certs.length?certs.map(c=>'<div class="card mt"><div class="row"><div class="grow"><b>🎓 شهادة إتمام '+esc(c.playlistName)+'</b><div class="small">'+new Date(c.date).toLocaleDateString('ar-EG')+' • ⭐ '+(c.stars||0)+'</div></div><button class="btn btn-gold" onclick="showCert(\''+c.id+'\')">عرض وطباعة الشهادة</button></div></div>').join('')
@@ -945,6 +962,8 @@ async function sbFetchAllInner(){
  if(Array.isArray(s.attempts_log)){const seen=new Set(DB.attempts.map(x=>x.id));
   s.attempts_log.forEach(x=>{if(!seen.has(x.id))DB.attempts.push(x)});
   try{localStorage.setItem(P+'attempts',JSON.stringify(DB.attempts.slice(-1000)))}catch(e){}}
+ try{const gh=JSON.parse(localStorage.getItem(P+'guestHomework')||'[]');gh.forEach(h=>{if(!DB.homework.some(x=>x.id===h.id))DB.homework.push(h)})}catch(e){}
+ const g0=savedGuest();if(g0&&!DB.users.some(u=>u.id===GUEST_ID))DB.users.push(g0);
  sbReady=true;
  DB_KEYS.forEach(k=>lastSynced[k]=clone(DB[k]));}
 function diffArrays(oldArr,newArr){const oldMap=new Map((oldArr||[]).map(x=>[x.id,JSON.stringify(x)]));
@@ -1055,17 +1074,17 @@ async function checkStatus(){const u=me();if(!u||!sb)return;
   lastSynced.users=clone(DB.users);
   if(fresh.deviceId&&fresh.deviceId!==deviceId()){localStorage.removeItem(P+'session');toast('🔒 '+DEVICE_MSG);go('home');return}
   if(isActive(me())){await sbFetchAll();toast('تم تأكيد الدفع 🎉 أهلًا بك في المنصة');go('platform')}
-  else if(me().status==='rejected'){toast('تم رفض طلب الدفع، راجع بيانات التحويل');go('subscribe')}
+  else if(me().status==='rejected'){toast('تم رفض طلب الدفع، راجع بيانات التحويل من معلومات الاشتراك الاختياري في حسابك');go('platform')}
  }catch(err){console.error(err)}}
 
 /* init */
 $('rGrade').innerHTML=GRADES.map(g=>'<option>'+g+'</option>').join('');
-applySettings();navState();go('home');
+applySettings();navState();renderGradeGrid();go('home');
 (async()=>{try{await sbFetchAll()}catch(e){sbFail(e)}
- applySettings();navState();
+ applySettings();navState();renderGradeGrid();
  const u=me();
- if(u&&u.deviceId&&u.deviceId!==deviceId()){localStorage.removeItem(P+'session');toast('🔒 '+DEVICE_MSG);go('home')}
- else if(u)enterFlow();else go('home');
- setInterval(async()=>{if(document.hidden)return;const cur=me();if(cur&&isActive(cur)&&$('view-platform').classList.contains('on')){try{await sbFetchAll();renderPlatform()}catch(e){}}},60000);
+ if(u&&u.id!==GUEST_ID&&u.deviceId&&u.deviceId!==deviceId()){localStorage.removeItem(P+'session');toast('🔒 '+DEVICE_MSG);go('home')}
+ else if(u&&u.id!==GUEST_ID)enterFlow();else if(u&&u.id===GUEST_ID&&$('view-platform').classList.contains('on'))renderPlatform();else go('home');
+ setInterval(async()=>{if(document.hidden)return;const cur=me();if(cur&&$('view-platform').classList.contains('on')&&!$('modal').classList.contains('on')){try{await sbFetchAll();renderPlatform()}catch(e){}}},60000);
 })();
 </script></body></html>
